@@ -289,19 +289,29 @@ Crystallographic structures exhibit non-Gaussian $B$-factor distributions; surfa
 * If $B_{\text{contact}} \le Q_3$: **Statistically Valid Thermal Range**.
 * If $B_{\text{contact}} < Q_1 - 1.5 \cdot IQR$: **Suspicious Low-B Contact** (often indicating an unmodeled heavy metal ion placed as a light carbon/oxygen atom, resulting in artificial suppression of $B$ during refinement).
 
-### 3.5 Normalization & Fisher Z-Transformation of B-Factor Distributions
-To enable comparison across structures solved at different resolutions ($1.0$ Å vs. $2.8$ Å), Carbox computes standardized $Z$-scores:
-$$Z_B = \frac{B - \bar{B}}{\sigma_B}$$
+### 3.5 B-Factor Standardization ($z > 3$) & Fisher Z-Transformation of RSCC
+To compare atomic displacement parameters across structures solved at different resolutions ($0.8\,\text{Å}$ vs. $2.0\,\text{Å}$), Carbox reports the structure-wide heavy-atom arithmetic mean (`Struct_Mean_B`, $\bar{B}$) and sample standard deviation (`Struct_SD_B`, $\sigma_B$) alongside each contact oxygen's isotropic B-factor (`B1_iso`, `B2_iso`):
+$$\bar{B} = \frac{1}{N}\sum_{i=1}^{N} B_i, \qquad \sigma_B = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N} (B_i - \bar{B})^2}, \qquad z = \frac{B_0 - \bar{B}}{\sigma_B}$$
 
-Because raw $B$-factor distributions are right-skewed log-normal distributions, Carbox performs a logarithmic Fisher transformation prior to parametric scoring:
-$$y = \ln(B)$$
-$$\bar{y} = \frac{1}{N}\sum_{i=1}^N \ln(B_i), \quad \sigma_y = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (\ln(B_i) - \bar{y})^2}$$
-$$Z_{\ln B} = \frac{\ln(B) - \bar{y}}{\sigma_y}$$
+Following Prof. Garib N. Murshudov's validation rule, any carboxyl oxygen with $z > 3.0$ (or exceeding the Tukey extreme fence $Q_3 + 3.0 \cdot \text{IQR}$) is flagged as a thermal outlier: elevated $B$-factors indicate that the atom is disordered, radiation-damaged (decarboxylated), or mismodelled, making the apparent $\text{O}\cdots\text{O}$ distance unreliable.
 
-A carboxylate atom is considered thermally well-behaved only if:
-$$-2.0 \le Z_{\ln B} \le +1.8$$
+For **real-space electron density correlation coefficients** ($\text{RSCC} \in [-1, +1]$), raw correlation values cluster tightly near $+1.0$ and are strongly left-skewed. Carbox therefore applies the **Fisher Z-transformation** to every polymer residue in the structure prior to parametric outlier detection:
+$$\text{CC}' = \min(0.9999,\ \max(-0.9999,\ \text{RSCC})), \qquad z_{\text{CC}} = \frac{1}{2}\ln\!\left(\frac{1 + \text{CC}'}{1 - \text{CC}'}\right)$$
+$$\bar{z}_{\text{CC}} = \frac{1}{M}\sum_{k=1}^{M} z_{\text{CC},k}, \qquad \sigma_{z} = \sqrt{\frac{1}{M-1}\sum_{k=1}^{M} (z_{\text{CC},k} - \bar{z}_{\text{CC}})^2}, \qquad Z_{\text{CC}} = \frac{z_{\text{CC}} - \bar{z}_{\text{CC}}}{\sigma_z}$$
 
-### 3.6 Decontaminating the 929-Anomaly Dataset: Eliminating False-Positive Surface Clashes
+Carbox outputs `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, and `Struct_SD_FisherZ` directly in its 32-column CSV schema. Residues exhibiting $Z_{\text{CC}} < -3.0$ (with $\text{RSCC} < 0.80$), $Z_{\text{CC}} < -5.0$, or $\text{RSCC} < 0.70$ are flagged as poor experimental density support.
+
+### 3.6 Universal Local File Support & Clean 32-Column CSV Schema (Non-PDB Workflow)
+Carbox is engineered to run identically on both deposited RCSB PDB entries and novel/unpublished local macromolecular files:
+
+* **Coordinate Formats:** `.cif`, `.mmcif`, `.pdb`, `.ent`, `.bcif`, and `.gz` compressed variants, as well as local directories (`carbox analyze ./my_crystals/`).
+* **Reflection & Map Formats:** `.mtz` (pre-computed `FWT/PHWT` & `DELFWT/PHDELWT`, or raw amplitude-only `FP`/`F` and intensity `I`/`IMEAN` files via automatic Gemmi C++ `DensityCalculatorX` model-phased `2Fo-Fc`/`Fo-Fc` synthesis), `-sf.cif` (converted via `gemmi.CifToMtz`), and `.ccp4`/`.mrc`/`.map` real-space grids. Matching sibling density files in the same directory are discovered automatically.
+* **Thermodynamic Protonation Percentage (`Protonated_Pct`):** Computed via the Henderson–Hasselbalch equation from official PROPKA 3.5+ local $\text{p}K_a$ against both physiological $\text{pH} = 7.4$ and experimental `Crystal_pH`:
+  $$\text{Protonated\_Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_{a,\max}}}\ (\%) $$
+  When $\text{p}K_a - \text{pH}$ is small or negative, protonation probability approaches zero; conversely, acidic crystallization buffers (e.g., $\text{pH} = 4.2\text{–}6.0$) can protonate carboxylates that would remain deprotonated at physiological $\text{pH} = 7.4$.
+* **Streamlined 32-Column Output (`OUTPUT_FIELDS`):** Reports `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`, `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`, `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`, `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`, `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (printed once in row 1 via `format_csv_records()`), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, and `Protonation_Verdict`. Redundant derived columns (`PairType`, `Category`, `Delta_B`, `B_Ratio`, `Max_Bz`, `RSCC_Min`, `RSRZ_Max`, `Is_Buried`, `Is_Ultra_Short`) are omitted.
+
+### 3.7 Decontaminating the Initial Benchmark Dataset: Eliminating False-Positive Surface Clashes
 In the initial uncurated PDB survey across 377 high-resolution structures, Carbox identified **929 apparent carboxylate–carboxylate contacts** with $d(O\cdots O) \le 3.20$ Å.
 
 Applying the **Carbox Platform Validation Hierarchy**:

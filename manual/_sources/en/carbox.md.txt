@@ -34,11 +34,11 @@ $ carbox <command> -h
 
 ## 2. Command: `carbox analyze`
 
-Analyzes a single PDB code or mmCIF file, or performs bulk screening over a set of entries.
+Analyzes a single PDB code, any local unpublished macromolecular file (`.cif`, `.mmcif`, `.pdb`, `.ent`, `.bcif`, `.gz`) with optional local reflection/map data (`.mtz`, `-sf.cif`, `.ccp4`, `.mrc`, `.map`), a local directory of crystal structures, or performs bulk screening across RCSB PDB.
 
-### Example: Single Structure Analysis
+### Example 1: Single PDB Structure Analysis
 ```bash
-$ carbox analyze -p 4LGN --max-distance 3.20 --water-burial 3.00 --verbose
+$ carbox analyze 8JZ8 -o 8jz8_results.csv
 ```
 
 #### Terminal Output Log:
@@ -46,58 +46,81 @@ $ carbox analyze -p 4LGN --max-distance 3.20 --water-burial 3.00 --verbose
 ==============================================================
   Carbox – Anomalous Carboxyl Contact Analysis
   Version 0.4.5
-  Mode: Single PDB Analysis | Target: 4LGN
+  Mode: Single Structure Analysis  |  Entry: 8JZ8
 ==============================================================
 
-[*] Loading mmCIF coordinate file: 4LGN
-[+] Structure parsed successfully:
-    - Macromolecule : HIV-1 Protease
-    - Resolution    : 1.45 Å
-    - Space Group   : P 21 21 21
-    - Total Chains  : 2 (A, B)
-    - Total Atoms   : 1,642
+[+] Found 1 anomalous carboxyl contact(s) (d <= 3.00 A):
 
-[*] Screening Asp and Glu carboxylate oxygens (OD1, OD2, OE1, OE2)...
-[*] KD-Tree spatial indexing initialized (Cutoff d_OO ≤ 3.20 Å)...
-
-[+] Found 1 anomalous carboxyl contact:
-----------------------------------------------------------------------
-  Pair ID           : 4LGN_A25_B25
-  Residue 1         : Chain A | ASP 25 (OD2)
-  Residue 2         : Chain B | ASP 25' (OD2)
-  Distance (d_OO)   : 2.452 Å
-  Water Burial (dw) : 4.120 Å (Fully buried in catalytic core)
-  Local Dielectric  : eps_eff = 2.65
-  pKa Perturbation  : Delta pKa = +4.85 (Calculated pKa: 8.75)
-  Verdict           : BURIED_LBHB (Low-Barrier Hydrogen Bond)
-  State Assignment  : Asymmetric single proton (ASH 25 / ASP 25')
-  Carbox Metric  : Delta(C-O) = 0.082 Å (Confirms protonated hydroxyl)
-  Quantum PES Barrier: 0.78 kcal/mol (Collapses below ZPE = 3.35 kcal/mol)
-----------------------------------------------------------------------
-
-[+] Suggested Carbox Refinement Restraint:
-    exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.452 sigma 0.02
-
-[+] Execution completed in 0.042 seconds.
+Entry      Res_A  pH_cr  Residue 1        Residue 2        Dist(A) B1/B2         Mean+-SD(B)   RSCC1/2       FisherZ(u+-s)   PROPKA pKa1/2 Protonation Verdict
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+8JZ8       0.89   6.0    A_89_GLU_OE1     A_101_ASP_OD1    2.503   6.5/6.4       8.85+-5.76    0.997/0.998   2.85+-0.47      3.60/9.76     Confirmed Protonated (COOH...COO-) - PROPKA pKa=9.76 > 8.0
 ```
 
-### Example: Bulk Screening Mode
+### Example 2: Local Unpublished (Non-PDB) Files with MTZ, SF-CIF, or CCP4 Maps
 ```bash
-$ carbox analyze --limit 500 --resolution 1.80 --max-distance 3.20 --output results_500.csv
+# Local .cif + .mtz (supports FWT/PHWT, DELFWT/PHDELWT, or raw amplitude-only FP/I)
+$ carbox analyze my_enzyme.cif --mtz my_enzyme.mtz -o results.csv
+
+# Automatic sibling discovery: if my_enzyme.mtz / my_enzyme.ccp4 is in the same folder
+$ carbox analyze my_enzyme.cif -o results.csv
+
+# Local .pdb.gz with explicit real-space 2mFo-DFc and mFo-DFc maps, or -sf.cif
+$ carbox analyze my_enzyme.pdb.gz --map my_2fofc.ccp4 --diffmap my_fofc.ccp4 -o results.csv
+$ carbox analyze my_enzyme.cif --sf my_enzyme-sf.cif -o results.csv
+
+# Scan an entire local folder of unpublished structures (with sibling density auto-discovery)
+$ carbox analyze ./my_unpublished_crystals/ -o local_survey.csv
+$ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.html
+```
+
+### Example 3: High-Throughput RCSB Bulk Screening Mode
+```bash
+$ carbox analyze --all --resolution 2.00 --max-distance 3.00 --threads 8 --output survey.csv
 ```
 
 #### Options Reference:
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `-p`, `--pdb` | `str` | `None` | 4-character PDB code (e.g. `4LGN`) or path to local `.cif` / `.pdb` file. |
-| `--limit` | `int` | `None` | Number of high-resolution structures to screen from RCSB API. |
+| `-p`, `--pdb`, `-i`, `--input` | `str` | `None` | 4-character PDB code (e.g. `8JZ8`), local `.cif`/`.mmcif`/`.pdb`/`.ent`/`.bcif`(`.gz`) file, or local directory. |
+| `-m`, `--mtz`, `--hklin` | `str` | `None` | Local MTZ reflection / map coefficients file (`FWT`/`PHWT`, `DELFWT`/`PHDELWT`, or raw `FP`/`I`). |
+| `--sf` | `str` | `None` | Local mmCIF structure factor file (`-sf.cif` / `.sf.cif.gz`, converted via Gemmi `CifToMtz`). |
+| `--map` | `str` | `None` | Local real-space `2mFo-DFc` electron density map (`.ccp4` / `.mrc` / `.map`). |
+| `--diffmap` | `str` | `None` | Local real-space `mFo-DFc` difference map (`.ccp4` / `.mrc` / `.map`) for model-error & proton-peak checks. |
+| `--symmetry` | `flag` | `False` | Also screen inter-molecular crystal symmetry mate contacts. |
+| `--limit` / `--all` | `int` / `flag` | `None` | Number of high-resolution RCSB structures to screen (`--all` screens all deposited entries with SF data). |
+| `--resume` / `--overwrite` | `flag` | `False` | Crash-safe self-healing CSV resume (internal checkpoint in `~/.carbox/checkpoints`) or explicit overwrite. |
 | `--resolution` | `float` | `2.00` | Maximum crystal diffraction resolution cutoff in Angstroms ($\text{Å}$). |
-| `--max-distance` | `float` | `3.20` | Maximum inter-oxygen distance threshold $d_{O\cdots O}$ ($\text{Å}$). |
-| `--water-burial` | `float` | `3.00` | Distance to nearest crystallographic water ($d_w$) for burial classification. |
-| `--min-occupancy`| `float` | `1.00` | Minimum atomic occupancy to avoid disordered split conformations. |
-| `--exclude-metals`| `flag`| `True` | Filter out false positives within $3.10\,\text{Å}$ of metal ions. |
-| `-o`, `--output` | `str` | `None` | Path to save output CSV or JSON report. |
+| `--max-distance` | `float` | `3.00` | Maximum inter-oxygen distance threshold $d_{O\cdots O}$ ($\text{Å}$, Prof. Garib N. Murshudov protocol). |
+| `--water-burial` | `float` | `3.00` | Distance to nearest crystallographic water ($d_w$) for dielectric core classification. |
+| `--min-occupancy`| `float` | `1.00` | Minimum atomic occupancy to exclude disordered split conformations. |
+| `--exclude-metals`| `flag`| `False` | Exclude pairs coordinated by metal ions within $2.80\,\text{Å}$. |
+| `--no-propka` | `flag` | `False` | Skip PROPKA 3.5+ local $\text{p}K_a$ evaluation for rapid geometry-only screening. |
+| `-o`, `--output` | `str` | `None` | Path to save the clean 32-column CSV output (`pKa_Engine` recorded once in row 1). |
+| `--json` | `flag` | `False` | Print single-structure results as structured JSON. |
 | `-v`, `--verbose`| `flag`| `False`| Print detailed geometric diagnostic logs. |
+
+### Clean 32-Column CSV Output Schema (`OUTPUT_FIELDS`)
+All CSV exports follow Prof. Garib N. Murshudov's non-redundant statistical layout:
+
+- **Structure & Contact Geometry:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
+- **B-Factor Statistics ($z = (B_0 - \bar{B}) / \sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **Electron Density RSCC & Fisher Z-Transformation ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
+- **Solvent & Metal Context:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
+- **pKa / pH Thermodynamics (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (printed once in row 1 via `format_csv_records()`), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
+
+### Python API: Local Non-PDB Structure + MTZ Analysis
+```python
+import csv
+from carbox import analyze_structure, OUTPUT_FIELDS, format_csv_records
+
+# Analyze any unpublished .cif/.pdb file paired with a local .mtz (or auto-discovered sibling)
+records = analyze_structure("my_enzyme.cif", mtz_path="my_enzyme.mtz")
+
+with open("results.csv", "w", newline="", encoding="utf-8") as fh:
+    writer = csv.DictWriter(fh, fieldnames=OUTPUT_FIELDS, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(format_csv_records(records))
+```
 
 ---
 

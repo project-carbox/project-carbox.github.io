@@ -34,64 +34,52 @@ $ carbox <command> -h
 
 ## 2. פקודה: `carbox analyze`
 
-מנתחת קובץ PDB/mmCIF יחיד או מבצעת סריקה רחבה:
+מנתחת קוד PDB יחיד, **כל קובץ מבנה מקומי שלא פורסם ב-PDB** (`.cif`, `.mmcif`, `.pdb`, `.ent`, `.bcif`, `.gz`) יחד עם קבצי רפלקציה/מפות מקומיים (`.mtz`, `-sf.cif`, `.ccp4`, `.mrc`, `.map`), תיקייה מקומית של גבישים, או סריקה רחבה מ-RCSB PDB.
 
-### דוגמה: ניתוח מבנה יחיד
+### דוגמה 1: ניתוח מבנה PDB יחיד
 ```bash
-$ carbox analyze -p 4LGN --max-distance 3.20 --water-burial 3.00 --verbose
+$ carbox analyze 8JZ8 -o 8jz8_results.csv
 ```
 
-#### פלט מסוף לדוגמה (Terminal Output):
-```text
-==============================================================
-  Carbox – Anomalous Carboxyl Contact Analysis
-  Version 0.4.5
-  Mode: Single PDB Analysis | Target: 4LGN
-==============================================================
+### דוגמה 2: קבצים מקומיים (ללא PDB) עם `.mtz`, `-sf.cif` או מפות `.ccp4`
+```bash
+# קובץ .cif מקומי + .mtz (תומך ב-FWT/PHWT, DELFWT/PHDELWT וגם ב-FP/I גולמי בלבד)
+$ carbox analyze my_enzyme.cif --mtz my_enzyme.mtz -o results.csv
 
-[*] Loading mmCIF coordinate file: 4LGN
-[+] Structure parsed successfully:
-    - Macromolecule : HIV-1 Protease
-    - Resolution    : 1.45 Å
-    - Space Group   : P 21 21 21
-    - Total Chains  : 2 (A, B)
-    - Total Atoms   : 1,642
+# זיהוי אוטומטי של קובצי .mtz / .ccp4 באותה תיקייה
+$ carbox analyze my_enzyme.cif -o results.csv
 
-[*] Screening Asp and Glu carboxylate oxygens (OD1, OD2, OE1, OE2)...
-[*] KD-Tree spatial indexing initialized (Cutoff d_OO ≤ 3.20 Å)...
+# קובץ .pdb.gz עם מפות 2mFo-DFc ו-mFo-DFc או -sf.cif
+$ carbox analyze my_enzyme.pdb.gz --map my_2fofc.ccp4 --diffmap my_fofc.ccp4 -o results.csv
+$ carbox analyze my_enzyme.cif --sf my_enzyme-sf.cif -o results.csv
 
-[+] Found 1 anomalous carboxyl contact:
-----------------------------------------------------------------------
-  Pair ID           : 4LGN_A25_B25
-  Residue 1         : Chain A | ASP 25 (OD2)
-  Residue 2         : Chain B | ASP 25' (OD2)
-  Distance (d_OO)   : 2.452 Å
-  Water Burial (dw) : 4.120 Å (קבור לחלוטין בליבת האתר הפעיל)
-  Local Dielectric  : eps_eff = 2.65
-  pKa Perturbation  : Delta pKa = +4.85 (ערך pKa מחושב: 8.75)
-  Verdict           : BURIED_LBHB (קשר מימן בעל מחסום נמוך)
-  State Assignment  : פרוטון א-סימטרי יחיד (ASH 25 / ASP 25')
-  Carbox Metric  : Delta(C-O) = 0.082 Å (אימות קבוצת הידרוקסיל מפורטת)
-  Quantum PES Barrier: 0.78 kcal/mol (קריסה מתחת ל-ZPE = 3.35 kcal/mol)
-----------------------------------------------------------------------
-
-[+] Suggested Carbox Refinement Restraint:
-    exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.452 sigma 0.02
-
-[+] Execution completed in 0.042 seconds.
+# סריקת תיקייה מקומית שלמה של מבנים
+$ carbox analyze ./my_unpublished_crystals/ -o local_survey.csv
+$ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.html
 ```
 
 ### טבלת פרמטרים ואפשרויות
 | אפשרות | סוג | ברירת מחדל | תיאור |
 | :--- | :--- | :--- | :--- |
-| `-p`, `--pdb` | `str` | `None` | קוד PDB בארבע אותיות (למשל `4LGN`) או נתיב לקובץ `.cif` / `.pdb`. |
-| `--limit` | `int` | `None` | מספר המבנים לסריקה רחבה מ-RCSB. |
-| `--resolution` | `float` | `2.00` | סף רזולוציית קריסטלוגרפיה מקסימלי באנגסטרום ($\text{Å}$). |
-| `--max-distance` | `float` | `3.20` | סף מרחק מקסימלי בין חמצני קרבוקסיל $d_{O\cdots O}$ ($\text{Å}$). |
-| `--water-burial` | `float` | `3.00` | מרחק למי הגביש הקרובים ביותר ($d_w$) לסיווג קבורה בממס. |
+| `-p`, `--pdb`, `-i`, `--input` | `str` | `None` | קוד PDB בארבע אותיות (`8JZ8`), קובץ `.cif`/`.mmcif`/`.pdb`/`.ent`/`.bcif`(`.gz`) מקומי, או תיקייה מקומית. |
+| `-m`, `--mtz`, `--hklin` | `str` | `None` | קובץ רפלקציות/מפה `.mtz` מקומי (`FWT`/`PHWT`, `DELFWT`/`PHDELWT`, או `FP`/`I` גולמי). |
+| `--sf` | `str` | `None` | קובץ פקטורי מבנה mmCIF (`-sf.cif` / `.sf.cif.gz`). |
+| `--map` | `str` | `None` | מפת צפיפות אלקטרונים `2mFo-DFc` מקומית (`.ccp4` / `.mrc` / `.map`). |
+| `--diffmap` | `str` | `None` | מפת הפרש `mFo-DFc` מקומית לזיהוי שגיאות מודל ופיקי פרוטון. |
+| `--symmetry` | `flag` | `False` | סריקת מגעי סימטריה גבישיים בין-מולקולריים. |
+| `--limit` / `--all` | `int` / `flag` | `None` | מספר מבנים מ-RCSB (`--all` סורק את כל המבנים עם נתוני SF ניסיוניים). |
+| `--resolution` | `float` | `2.00` | סף רזולוציה מקסימלי באנגסטרום ($\text{Å}$). |
+| `--max-distance` | `float` | `3.00` | סף מרחק מקסימלי $d_{O\cdots O}$ ($\text{Å}$, פרוטוקול פרופ' גריב מורשודוב). |
 | `--min-occupancy`| `float` | `1.00` | סף תפוסה אטומית לסינון קונפורמציות מפוצלות. |
-| `--exclude-metals`| `flag`| `True` | סינון חיוביים-כוזבים הנובעים מתיאום ליוני מתכת ($3.10\,\text{Å}$). |
-| `-o`, `--output` | `str` | `None` | נתיב לקובץ פלט בפורמט CSV או JSON. |
+| `--exclude-metals`| `flag`| `False` | סינון זוגות בתיאום יוני מתכת ($d \le 2.80\,\text{Å}$). |
+| `-o`, `--output` | `str` | `None` | נתיב לקובץ פלט CSV נקי בן 32 עמודות (`pKa_Engine` מופיע פעם אחת בלבד בשורה 1). |
+
+### סכמת CSV נקייה בת 32 עמודות (`OUTPUT_FIELDS`)
+- **מבנה וגיאומטריה:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
+- **סטטיסטיקת B-Factor ($z = (B_0 - \bar{B})/\sigma_B$, חריג $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **RSCC והתמרת Fisher-Z ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
+- **ממס ומתכות:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
+- **תרמודינמיקת pKa / pH (הנדרסון-הסלבאך $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (מצוין פעם אחת בלבד בטבלה), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
 
 ---
 

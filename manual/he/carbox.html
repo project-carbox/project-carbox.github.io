@@ -185,14 +185,17 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../en/carbox.html#command-carbox-analyze">2. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#example-single-structure-analysis">Example: Single Structure Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#example-1-single-pdb-structure-analysis">Example 1: Single PDB Structure Analysis</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../en/carbox.html#terminal-output-log">Terminal Output Log:</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#example-bulk-screening-mode">Example: Bulk Screening Mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#example-2-local-unpublished-non-pdb-files-with-mtz-sf-cif-or-ccp4-maps">Example 2: Local Unpublished (Non-PDB) Files with MTZ, SF-CIF, or CCP4 Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#example-3-high-throughput-rcsb-bulk-screening-mode">Example 3: High-Throughput RCSB Bulk Screening Mode</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../en/carbox.html#options-reference">Options Reference:</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#clean-32-column-csv-output-schema-output-fields">Clean 32-Column CSV Output Schema (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../en/carbox.html#python-api-local-non-pdb-structure-mtz-analysis">Python API: Local Non-PDB Structure + MTZ Analysis</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../en/carbox.html#command-carbox-validate">3. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a><ul>
@@ -262,11 +265,13 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../az/carbox.html#mr-carbox-analyze">2. Əmr: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-tk-struktur-analizi">Nümunə: Tək Struktur Analizi</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../az/carbox.html#terminal-cixis-loqu-terminal-output">Terminal Çıxış Loqu (Terminal Output):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-1-tk-pdb-strukturunun-analizi">Nümunə 1: Tək PDB Strukturunun Analizi</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../az/carbox.html#terminal-cixis-loqu">Terminal Çıxış Loqu:</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-2-pdb-d-olmayan-lokal-cif-pdb-mtz-sf-cif-ccp4-fayllari">Nümunə 2: PDB-də Olmayan Lokal <code class="docutils literal notranslate"><span class="pre">.cif</span></code>/<code class="docutils literal notranslate"><span class="pre">.pdb</span></code> + <code class="docutils literal notranslate"><span class="pre">.mtz</span></code> / <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code> Faylları</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#parametrlr-cdvli">Parametrlər Cədvəli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#tmiz-32-sutunlu-csv-sxemi-output-fields">Təmiz 32 Sütunlu CSV Sxemi (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../az/carbox.html#mr-carbox-validate">3. Əmr: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a></li>
@@ -322,11 +327,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#carbox-analyze">2. פקודה: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">דוגמה: ניתוח מבנה יחיד</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#terminal-output">פלט מסוף לדוגמה (Terminal Output):</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">טבלת פרמטרים ואפשרויות</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pdb">דוגמה 1: ניתוח מבנה PDB יחיד</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pdb-mtz-sf-cif-ccp4">דוגמה 2: קבצים מקומיים (ללא PDB) עם <code class="docutils literal notranslate"><span class="pre">.mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> או מפות <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">טבלת פרמטרים ואפשרויות</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#csv-32-output-fields">סכמת CSV נקייה בת 32 עמודות (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#carbox-validate">3. פקודה: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a></li>
@@ -380,8 +384,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#atomic-displacement-parameters-b-factors-physical-meaning-artifacts">3.2 Atomic Displacement Parameters (B-factors): Physical Meaning &amp; Artifacts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#positional-uncertainty-coordinate-error-estimation">3.3 Positional Uncertainty &amp; Coordinate Error Estimation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#tukey-non-parametric-iqr-whisker-filtering">3.4 Tukey Non-Parametric IQR Whisker Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#normalization-fisher-z-transformation-of-b-factor-distributions">3.5 Normalization &amp; Fisher Z-Transformation of B-Factor Distributions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#decontaminating-the-929-anomaly-dataset-eliminating-false-positive-surface-clashes">3.6 Decontaminating the 929-Anomaly Dataset: Eliminating False-Positive Surface Clashes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#b-factor-standardization-z-3-fisher-z-transformation-of-rscc">3.5 B-Factor Standardization (<span class="math notranslate nohighlight">\(z &gt; 3\)</span>) &amp; Fisher Z-Transformation of RSCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#universal-local-file-support-clean-32-column-csv-schema-non-pdb-workflow">3.6 Universal Local File Support &amp; Clean 32-Column CSV Schema (Non-PDB Workflow)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#decontaminating-the-initial-benchmark-dataset-eliminating-false-positive-surface-clashes">3.7 Decontaminating the Initial Benchmark Dataset: Eliminating False-Positive Surface Clashes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#experimental-electron-density-cryo-em-coulomb-potential-interpretation">4. EXPERIMENTAL ELECTRON DENSITY &amp; CRYO-EM COULOMB POTENTIAL INTERPRETATION</a><ul>
@@ -570,56 +575,33 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 <hr class="docutils" />
 <section id="carbox-analyze">
 <h2>2. פקודה: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code><a class="headerlink" href="#carbox-analyze" title="Link to this heading"></a></h2>
-<p>מנתחת קובץ PDB/mmCIF יחיד או מבצעת סריקה רחבה:</p>
+<p>מנתחת קוד PDB יחיד, <strong>כל קובץ מבנה מקומי שלא פורסם ב-PDB</strong> (<code class="docutils literal notranslate"><span class="pre">.cif</span></code>, <code class="docutils literal notranslate"><span class="pre">.mmcif</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdb</span></code>, <code class="docutils literal notranslate"><span class="pre">.ent</span></code>, <code class="docutils literal notranslate"><span class="pre">.bcif</span></code>, <code class="docutils literal notranslate"><span class="pre">.gz</span></code>) יחד עם קבצי רפלקציה/מפות מקומיים (<code class="docutils literal notranslate"><span class="pre">.mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code>, <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.mrc</span></code>, <code class="docutils literal notranslate"><span class="pre">.map</span></code>), תיקייה מקומית של גבישים, או סריקה רחבה מ-RCSB PDB.</p>
+<section id="pdb">
+<h3>דוגמה 1: ניתוח מבנה PDB יחיד<a class="headerlink" href="#pdb" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>8JZ8<span class="w"> </span>-o<span class="w"> </span>8jz8_results.csv
+</pre></div>
+</div>
+</section>
+<section id="pdb-mtz-sf-cif-ccp4">
+<h3>דוגמה 2: קבצים מקומיים (ללא PDB) עם <code class="docutils literal notranslate"><span class="pre">.mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> או מפות <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code><a class="headerlink" href="#pdb-mtz-sf-cif-ccp4" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># קובץ .cif מקומי + .mtz (תומך ב-FWT/PHWT, DELFWT/PHDELWT וגם ב-FP/I גולמי בלבד)</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>--mtz<span class="w"> </span>my_enzyme.mtz<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># זיהוי אוטומטי של קובצי .mtz / .ccp4 באותה תיקייה</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># קובץ .pdb.gz עם מפות 2mFo-DFc ו-mFo-DFc או -sf.cif</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.pdb.gz<span class="w"> </span>--map<span class="w"> </span>my_2fofc.ccp4<span class="w"> </span>--diffmap<span class="w"> </span>my_fofc.ccp4<span class="w"> </span>-o<span class="w"> </span>results.csv
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>--sf<span class="w"> </span>my_enzyme-sf.cif<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># סריקת תיקייה מקומית שלמה של מבנים</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>./my_unpublished_crystals/<span class="w"> </span>-o<span class="w"> </span>local_survey.csv
+$<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </span>./my_unpublished_crystals/<span class="w"> </span>-o<span class="w"> </span>local_survey.csv<span class="w"> </span>--report<span class="w"> </span>summary.html
+</pre></div>
+</div>
+</section>
 <section id="id2">
-<h3>דוגמה: ניתוח מבנה יחיד<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>-p<span class="w"> </span>4LGN<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">3</span>.20<span class="w"> </span>--water-burial<span class="w"> </span><span class="m">3</span>.00<span class="w"> </span>--verbose
-</pre></div>
-</div>
-<section id="terminal-output">
-<h4>פלט מסוף לדוגמה (Terminal Output):<a class="headerlink" href="#terminal-output" title="Link to this heading"></a></h4>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>==============================================================
-  Carbox – Anomalous Carboxyl Contact Analysis
-  Version 0.4.5
-  Mode: Single PDB Analysis | Target: 4LGN
-==============================================================
-
-[*] Loading mmCIF coordinate file: 4LGN
-[+] Structure parsed successfully:
-    - Macromolecule : HIV-1 Protease
-    - Resolution    : 1.45 Å
-    - Space Group   : P 21 21 21
-    - Total Chains  : 2 (A, B)
-    - Total Atoms   : 1,642
-
-[*] Screening Asp and Glu carboxylate oxygens (OD1, OD2, OE1, OE2)...
-[*] KD-Tree spatial indexing initialized (Cutoff d_OO ≤ 3.20 Å)...
-
-[+] Found 1 anomalous carboxyl contact:
-----------------------------------------------------------------------
-  Pair ID           : 4LGN_A25_B25
-  Residue 1         : Chain A | ASP 25 (OD2)
-  Residue 2         : Chain B | ASP 25' (OD2)
-  Distance (d_OO)   : 2.452 Å
-  Water Burial (dw) : 4.120 Å (קבור לחלוטין בליבת האתר הפעיל)
-  Local Dielectric  : eps_eff = 2.65
-  pKa Perturbation  : Delta pKa = +4.85 (ערך pKa מחושב: 8.75)
-  Verdict           : BURIED_LBHB (קשר מימן בעל מחסום נמוך)
-  State Assignment  : פרוטון א-סימטרי יחיד (ASH 25 / ASP 25')
-  Carbox Metric  : Delta(C-O) = 0.082 Å (אימות קבוצת הידרוקסיל מפורטת)
-  Quantum PES Barrier: 0.78 kcal/mol (קריסה מתחת ל-ZPE = 3.35 kcal/mol)
-----------------------------------------------------------------------
-
-[+] Suggested Carbox Refinement Restraint:
-    exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.452 sigma 0.02
-
-[+] Execution completed in 0.042 seconds.
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id3">
-<h3>טבלת פרמטרים ואפשרויות<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<h3>טבלת פרמטרים ואפשרויות<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>אפשרות</p></th>
@@ -629,30 +611,50 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--pdb</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--pdb</span></code>, <code class="docutils literal notranslate"><span class="pre">-i</span></code>, <code class="docutils literal notranslate"><span class="pre">--input</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>קוד PDB בארבע אותיות (למשל <code class="docutils literal notranslate"><span class="pre">4LGN</span></code>) או נתיב לקובץ <code class="docutils literal notranslate"><span class="pre">.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.pdb</span></code>.</p></td>
+<td class="text-left"><p>קוד PDB בארבע אותיות (<code class="docutils literal notranslate"><span class="pre">8JZ8</span></code>), קובץ <code class="docutils literal notranslate"><span class="pre">.cif</span></code>/<code class="docutils literal notranslate"><span class="pre">.mmcif</span></code>/<code class="docutils literal notranslate"><span class="pre">.pdb</span></code>/<code class="docutils literal notranslate"><span class="pre">.ent</span></code>/<code class="docutils literal notranslate"><span class="pre">.bcif</span></code>(<code class="docutils literal notranslate"><span class="pre">.gz</span></code>) מקומי, או תיקייה מקומית.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--limit</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-m</span></code>, <code class="docutils literal notranslate"><span class="pre">--mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">--hklin</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>מספר המבנים לסריקה רחבה מ-RCSB.</p></td>
+<td class="text-left"><p>קובץ רפלקציות/מפה <code class="docutils literal notranslate"><span class="pre">.mtz</span></code> מקומי (<code class="docutils literal notranslate"><span class="pre">FWT</span></code>/<code class="docutils literal notranslate"><span class="pre">PHWT</span></code>, <code class="docutils literal notranslate"><span class="pre">DELFWT</span></code>/<code class="docutils literal notranslate"><span class="pre">PHDELWT</span></code>, או <code class="docutils literal notranslate"><span class="pre">FP</span></code>/<code class="docutils literal notranslate"><span class="pre">I</span></code> גולמי).</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--resolution</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--sf</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>קובץ פקטורי מבנה mmCIF (<code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.sf.cif.gz</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--map</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>מפת צפיפות אלקטרונים <code class="docutils literal notranslate"><span class="pre">2mFo-DFc</span></code> מקומית (<code class="docutils literal notranslate"><span class="pre">.ccp4</span></code> / <code class="docutils literal notranslate"><span class="pre">.mrc</span></code> / <code class="docutils literal notranslate"><span class="pre">.map</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--diffmap</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>מפת הפרש <code class="docutils literal notranslate"><span class="pre">mFo-DFc</span></code> מקומית לזיהוי שגיאות מודל ופיקי פרוטון.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--symmetry</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>סריקת מגעי סימטריה גבישיים בין-מולקולריים.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--limit</span></code> / <code class="docutils literal notranslate"><span class="pre">--all</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">int</span></code> / <code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>מספר מבנים מ-RCSB (<code class="docutils literal notranslate"><span class="pre">--all</span></code> סורק את כל המבנים עם נתוני SF ניסיוניים).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--resolution</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">2.00</span></code></p></td>
-<td class="text-left"><p>סף רזולוציית קריסטלוגרפיה מקסימלי באנגסטרום (<span class="math notranslate nohighlight">\(\text{Å}\)</span>).</p></td>
+<td class="text-left"><p>סף רזולוציה מקסימלי באנגסטרום (<span class="math notranslate nohighlight">\(\text{Å}\)</span>).</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--max-distance</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3.20</span></code></p></td>
-<td class="text-left"><p>סף מרחק מקסימלי בין חמצני קרבוקסיל <span class="math notranslate nohighlight">\(d_{O\cdots O}\)</span> (<span class="math notranslate nohighlight">\(\text{Å}\)</span>).</p></td>
-</tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--water-burial</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--max-distance</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3.00</span></code></p></td>
-<td class="text-left"><p>מרחק למי הגביש הקרובים ביותר (<span class="math notranslate nohighlight">\(d_w\)</span>) לסיווג קבורה בממס.</p></td>
+<td class="text-left"><p>סף מרחק מקסימלי <span class="math notranslate nohighlight">\(d_{O\cdots O}\)</span> (<span class="math notranslate nohighlight">\(\text{Å}\)</span>, פרוטוקול פרופ’ גריב מורשודוב).</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--min-occupancy</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
@@ -661,16 +663,26 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--exclude-metals</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td class="text-left"><p>סינון חיוביים-כוזבים הנובעים מתיאום ליוני מתכת (<span class="math notranslate nohighlight">\(3.10\,\text{Å}\)</span>).</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>סינון זוגות בתיאום יוני מתכת (<span class="math notranslate nohighlight">\(d \le 2.80\,\text{Å}\)</span>).</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>נתיב לקובץ פלט בפורמט CSV או JSON.</p></td>
+<td class="text-left"><p>נתיב לקובץ פלט CSV נקי בן 32 עמודות (<code class="docutils literal notranslate"><span class="pre">pKa_Engine</span></code> מופיע פעם אחת בלבד בשורה 1).</p></td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="csv-32-output-fields">
+<h3>סכמת CSV נקייה בת 32 עמודות (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)<a class="headerlink" href="#csv-32-output-fields" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>מבנה וגיאומטריה:</strong> <code class="docutils literal notranslate"><span class="pre">PDB</span></code>, <code class="docutils literal notranslate"><span class="pre">Resolution</span></code>, <code class="docutils literal notranslate"><span class="pre">Crystal_pH</span></code>, <code class="docutils literal notranslate"><span class="pre">Occupancy</span></code>, <code class="docutils literal notranslate"><span class="pre">Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">Distance_A</span></code></p></li>
+<li><p><strong>סטטיסטיקת B-Factor (<span class="math notranslate nohighlight">\(z = (B_0 - \bar{B})/\sigma_B\)</span>, חריג <span class="math notranslate nohighlight">\(z &gt; 3\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">B1_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">B2_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_Mean_B</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_SD_B</span></code>, <code class="docutils literal notranslate"><span class="pre">B_Quality</span></code></p></li>
+<li><p><strong>RSCC והתמרת Fisher-Z (<span class="math notranslate nohighlight">\(z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">RSCC_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">RSCC_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">FisherZ_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">FisherZ_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_Mean_FisherZ</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_SD_FisherZ</span></code>, <code class="docutils literal notranslate"><span class="pre">Density_Status</span></code></p></li>
+<li><p><strong>ממס ומתכות:</strong> <code class="docutils literal notranslate"><span class="pre">Closest_Water_A</span></code>, <code class="docutils literal notranslate"><span class="pre">Environment</span></code>, <code class="docutils literal notranslate"><span class="pre">Nearest_Metal</span></code>, <code class="docutils literal notranslate"><span class="pre">Nearest_Metal_Dist_A</span></code>, <code class="docutils literal notranslate"><span class="pre">Is_Metal_Coordinated</span></code></p></li>
+<li><p><strong>תרמודינמיקת pKa / pH (הנדרסון-הסלבאך <span class="math notranslate nohighlight">\(\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">pKa_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Max</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Engine</span></code> (מצוין פעם אחת בלבד בטבלה), <code class="docutils literal notranslate"><span class="pre">Protonated_Pct_pH74</span></code>, <code class="docutils literal notranslate"><span class="pre">Protonated_Pct_Crystal_pH</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Assessment</span></code>, <code class="docutils literal notranslate"><span class="pre">Protonation_Verdict</span></code></p></li>
+</ul>
 </section>
 </section>
 <hr class="docutils" />

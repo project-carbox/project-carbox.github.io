@@ -34,64 +34,69 @@ $ carbox <əmr> -h
 
 ## 2. Əmr: `carbox analyze`
 
-Tək PDB strukturunu və ya verilənlər bazası üzrə kütləvi skriningi icra edir.
+Tək PDB strukturunu, **PDB-də olmayan istənilən lokal zülal faylını** (`.cif`, `.mmcif`, `.pdb`, `.ent`, `.bcif`, `.gz`) lokal refleksiya/xəritə faylları (`.mtz`, `-sf.cif`, `.ccp4`, `.mrc`, `.map`) ilə birlikdə, bütöv bir lokal qovluğu və ya RCSB PDB üzrə kütləvi skriningi icra edir.
 
-### Nümunə: Tək Struktur Analizi
+### Nümunə 1: Tək PDB Strukturunun Analizi
 ```bash
-$ carbox analyze -p 4LGN --max-distance 3.20 --water-burial 3.00 --verbose
+$ carbox analyze 8JZ8 -o 8jz8_results.csv
 ```
 
-#### Terminal Çıxış Loqu (Terminal Output):
+#### Terminal Çıxış Loqu:
 ```text
 ==============================================================
   Carbox – Anomalous Carboxyl Contact Analysis
   Version 0.4.5
-  Mode: Single PDB Analysis | Target: 4LGN
+  Mode: Single Structure Analysis  |  Entry: 8JZ8
 ==============================================================
 
-[*] mmCIF koordinat faylı yüklənir: 4LGN
-[+] Struktur uğurla oxundu:
-    - Makromolekul : HIV-1 Proteaz
-    - Ayırdetmə   : 1.45 Å
-    - Fəza Qrupu   : P 21 21 21
-    - Zəncir Sayı  : 2 (A, B)
-    - Cəmi Atomlar : 1,642
+[+] Found 1 anomalous carboxyl contact(s) (d <= 3.00 A):
 
-[*] Asp və Glu karboksil oksigenləri taranır (OD1, OD2, OE1, OE2)...
-[*] KD-Tree fəza indeksi başladıldı (Hədd d_OO ≤ 3.20 Å)...
+Entry      Res_A  pH_cr  Residue 1        Residue 2        Dist(A) B1/B2         Mean+-SD(B)   RSCC1/2       FisherZ(u+-s)   PROPKA pKa1/2 Protonation Verdict
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+8JZ8       0.89   6.0    A_89_GLU_OE1     A_101_ASP_OD1    2.503   6.5/6.4       8.85+-5.76    0.997/0.998   2.85+-0.47      3.60/9.76     Confirmed Protonated (COOH...COO-) - PROPKA pKa=9.76 > 8.0
+```
 
-[+] 1 anomal karboksil təması aşkar edildi:
-----------------------------------------------------------------------
-  Cüt İndeksi       : 4LGN_A25_B25
-  Qalıq 1           : Zəncir A | ASP 25 (OD2)
-  Qalıq 2           : Zəncir B | ASP 25' (OD2)
-  Məsafə (d_OO)     : 2.452 Å
-  Su Basdırılması   : 4.120 Å (Katalitik nüvədə tam basdırılıb)
-  Lokal Dielektrik  : eps_eff = 2.65
-  pKa Dəyişməsi     : Delta pKa = +4.85 (Hesablanan pKa: 8.75)
-  Qərar (Verdict)   : BURIED_LBHB (Aşağı Maneəli Hidrogen Rabitəsi)
-  Proton Təyini     : Asimmetrik tək proton (ASH 25 / ASP 25')
-  Carbox Metrikası: Delta(C-O) = 0.082 Å (Protonlaşmış hidroksili təsdiqləyir)
-  Kvant PES Maneəsi : 0.78 kcal/mol (ZPE = 3.35 kcal/mol-dan aşağı düşür)
-----------------------------------------------------------------------
+### Nümunə 2: PDB-də Olmayan Lokal `.cif`/`.pdb` + `.mtz` / `-sf.cif` / `.ccp4` Faylları
+```bash
+# Lokal .cif + .mtz (həm FWT/PHWT, DELFWT/PHDELWT, həm də yalnız FP/I amplitudalı MTZ-lər)
+$ carbox analyze my_enzyme.cif --mtz my_enzyme.mtz -o results.csv
 
-[+] Carbox Refinement üçün Məsləhət Görülən Məhdudiyyət:
-    exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.452 sigma 0.02
+# Avtomatik qonşu fayl tapılması: eyni qovluqda my_enzyme.mtz / my_enzyme.ccp4 varsa
+$ carbox analyze my_enzyme.cif -o results.csv
 
-[+] İcra müddəti: 0.042 saniyə.
+# Lokal .pdb.gz + 2mFo-DFc / mFo-DFc xəritələri və ya -sf.cif
+$ carbox analyze my_enzyme.pdb.gz --map my_2fofc.ccp4 --diffmap my_fofc.ccp4 -o results.csv
+$ carbox analyze my_enzyme.cif --sf my_enzyme-sf.cif -o results.csv
+
+# Bütün bir lokal qovluqdakı strukturların skan edilməsi
+$ carbox analyze ./my_unpublished_crystals/ -o local_survey.csv
+$ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.html
 ```
 
 ### Parametrlər Cədvəli
 | Seçim | Tip | Standart | Təsvir |
 | :--- | :--- | :--- | :--- |
-| `-p`, `--pdb` | `str` | `None` | 4 simvollu PDB kodu (məs. `4LGN`) və ya lokal `.cif` / `.pdb` faylı. |
-| `--limit` | `int` | `None` | RCSB-dən avtomatik çəkiləcək struktur sayı. |
+| `-p`, `--pdb`, `-i`, `--input` | `str` | `None` | 4 simvollu PDB kodu (`8JZ8`), lokal `.cif`/`.mmcif`/`.pdb`/`.ent`/`.bcif`(`.gz`) faylı və ya qovluq yolu. |
+| `-m`, `--mtz`, `--hklin` | `str` | `None` | Lokal MTZ refleksiya faylı (`FWT`/`PHWT`, `DELFWT`/`PHDELWT` və ya fazasız `FP`/`I`). |
+| `--sf` | `str` | `None` | Lokal mmCIF struktur faktoru faylı (`-sf.cif` / `.sf.cif.gz`). |
+| `--map` | `str` | `None` | Lokal real-fəza `2mFo-DFc` elektron sıxlığı xəritəsi (`.ccp4` / `.mrc` / `.map`). |
+| `--diffmap` | `str` | `None` | Lokal `mFo-DFc` fərq xəritəsi (`.ccp4` / `.mrc` / `.map`) — model səhvi və proton piki yoxlaması. |
+| `--symmetry` | `flag` | `False` | Kristal simmetriya kontaktlarını da skan edir. |
+| `--limit` / `--all` | `int` / `flag` | `None` | RCSB-dən çəkiləcək struktur sayı (`--all` eksperimental SF datası olan bütün strukturları skan edir). |
+| `--resume` / `--overwrite` | `flag` | `False` | Təhlükəsiz CSV davametdirmə (`~/.carbox/checkpoints`) və ya yenidən yazma. |
 | `--resolution` | `float` | `2.00` | Maksimum kristal ayırdetmə həddi ($\text{Å}$). |
-| `--max-distance` | `float` | `3.20` | Maksimum oksigen-oksigen məsafəsi $d_{O\cdots O}$ ($\text{Å}$). |
+| `--max-distance` | `float` | `3.00` | Maksimum oksigen-oksigen məsafəsi $d_{O\cdots O}$ ($\text{Å}$, Prof. Qərib Mürşüdov protokolu). |
 | `--water-burial` | `float` | `3.00` | Ən yaxın kristal suyuna olan məsafə həddi ($d_w$). |
 | `--min-occupancy`| `float` | `1.00` | Natamam doluluğu olan atomları kənarlaşdırmaq üçün minimum doluluq. |
-| `--exclude-metals`| `flag`| `True` | Metal koordinasiyasında olan yalançı pozitivləri süzgəcdən keçirir. |
-| `-o`, `--output` | `str` | `None` | Nəticə CSV və ya JSON faylının yolu. |
+| `--exclude-metals`| `flag`| `False` | Metal koordinasiyasında ($d \le 2.80\,\text{Å}$) olan cütləri kənarlaşdırır. |
+| `-o`, `--output` | `str` | `None` | 32 sütunlu təmiz CSV faylının çıxış yolu (`pKa_Engine` yalnız 1-ci sətirdə yazılır). |
+
+### Təmiz 32 Sütunlu CSV Sxemi (`OUTPUT_FIELDS`)
+- **Struktur və Həndəsə:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
+- **B-Faktor Statistikası ($z = (B_0 - \bar{B})/\sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **Elektron Sıxlığı RSCC və Fisher Z-Çevrilməsi ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
+- **Həlledici və Metal:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
+- **pKa / pH Termodinamikası (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (cədvəldə yalnız 1 dəfə qeyd olunur), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
 
 ---
 

@@ -185,14 +185,17 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#command-carbox-analyze">2. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#example-single-structure-analysis">Example: Single Structure Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-1-single-pdb-structure-analysis">Example 1: Single PDB Structure Analysis</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#terminal-output-log">Terminal Output Log:</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#example-bulk-screening-mode">Example: Bulk Screening Mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#example-2-local-unpublished-non-pdb-files-with-mtz-sf-cif-or-ccp4-maps">Example 2: Local Unpublished (Non-PDB) Files with MTZ, SF-CIF, or CCP4 Maps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-3-high-throughput-rcsb-bulk-screening-mode">Example 3: High-Throughput RCSB Bulk Screening Mode</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#options-reference">Options Reference:</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#clean-32-column-csv-output-schema-output-fields">Clean 32-Column CSV Output Schema (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python-api-local-non-pdb-structure-mtz-analysis">Python API: Local Non-PDB Structure + MTZ Analysis</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#command-carbox-validate">3. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a><ul>
@@ -262,11 +265,13 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../az/carbox.html#mr-carbox-analyze">2. Əmr: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-tk-struktur-analizi">Nümunə: Tək Struktur Analizi</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../az/carbox.html#terminal-cixis-loqu-terminal-output">Terminal Çıxış Loqu (Terminal Output):</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-1-tk-pdb-strukturunun-analizi">Nümunə 1: Tək PDB Strukturunun Analizi</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../az/carbox.html#terminal-cixis-loqu">Terminal Çıxış Loqu:</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#numun-2-pdb-d-olmayan-lokal-cif-pdb-mtz-sf-cif-ccp4-fayllari">Nümunə 2: PDB-də Olmayan Lokal <code class="docutils literal notranslate"><span class="pre">.cif</span></code>/<code class="docutils literal notranslate"><span class="pre">.pdb</span></code> + <code class="docutils literal notranslate"><span class="pre">.mtz</span></code> / <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code> Faylları</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#parametrlr-cdvli">Parametrlər Cədvəli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../az/carbox.html#tmiz-32-sutunlu-csv-sxemi-output-fields">Təmiz 32 Sütunlu CSV Sxemi (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../az/carbox.html#mr-carbox-validate">3. Əmr: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a></li>
@@ -322,11 +327,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../he/carbox.html#carbox-analyze">2. פקודה: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#id2">דוגמה: ניתוח מבנה יחיד</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../he/carbox.html#terminal-output">פלט מסוף לדוגמה (Terminal Output):</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#id3">טבלת פרמטרים ואפשרויות</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#pdb">דוגמה 1: ניתוח מבנה PDB יחיד</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#pdb-mtz-sf-cif-ccp4">דוגמה 2: קבצים מקומיים (ללא PDB) עם <code class="docutils literal notranslate"><span class="pre">.mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> או מפות <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#id2">טבלת פרמטרים ואפשרויות</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../he/carbox.html#csv-32-output-fields">סכמת CSV נקייה בת 32 עמודות (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../he/carbox.html#carbox-validate">3. פקודה: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code></a></li>
@@ -380,8 +384,9 @@
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#atomic-displacement-parameters-b-factors-physical-meaning-artifacts">3.2 Atomic Displacement Parameters (B-factors): Physical Meaning &amp; Artifacts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#positional-uncertainty-coordinate-error-estimation">3.3 Positional Uncertainty &amp; Coordinate Error Estimation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#tukey-non-parametric-iqr-whisker-filtering">3.4 Tukey Non-Parametric IQR Whisker Filtering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#normalization-fisher-z-transformation-of-b-factor-distributions">3.5 Normalization &amp; Fisher Z-Transformation of B-Factor Distributions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#decontaminating-the-929-anomaly-dataset-eliminating-false-positive-surface-clashes">3.6 Decontaminating the 929-Anomaly Dataset: Eliminating False-Positive Surface Clashes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#b-factor-standardization-z-3-fisher-z-transformation-of-rscc">3.5 B-Factor Standardization (<span class="math notranslate nohighlight">\(z &gt; 3\)</span>) &amp; Fisher Z-Transformation of RSCC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#universal-local-file-support-clean-32-column-csv-schema-non-pdb-workflow">3.6 Universal Local File Support &amp; Clean 32-Column CSV Schema (Non-PDB Workflow)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#decontaminating-the-initial-benchmark-dataset-eliminating-false-positive-surface-clashes">3.7 Decontaminating the Initial Benchmark Dataset: Eliminating False-Positive Surface Clashes</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../CARBOX_MASTER_MANUAL.html#experimental-electron-density-cryo-em-coulomb-potential-interpretation">4. EXPERIMENTAL ELECTRON DENSITY &amp; CRYO-EM COULOMB POTENTIAL INTERPRETATION</a><ul>
@@ -570,10 +575,10 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 <hr class="docutils" />
 <section id="command-carbox-analyze">
 <h2>2. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">analyze</span></code><a class="headerlink" href="#command-carbox-analyze" title="Link to this heading"></a></h2>
-<p>Analyzes a single PDB code or mmCIF file, or performs bulk screening over a set of entries.</p>
-<section id="example-single-structure-analysis">
-<h3>Example: Single Structure Analysis<a class="headerlink" href="#example-single-structure-analysis" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>-p<span class="w"> </span>4LGN<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">3</span>.20<span class="w"> </span>--water-burial<span class="w"> </span><span class="m">3</span>.00<span class="w"> </span>--verbose
+<p>Analyzes a single PDB code, any local unpublished macromolecular file (<code class="docutils literal notranslate"><span class="pre">.cif</span></code>, <code class="docutils literal notranslate"><span class="pre">.mmcif</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdb</span></code>, <code class="docutils literal notranslate"><span class="pre">.ent</span></code>, <code class="docutils literal notranslate"><span class="pre">.bcif</span></code>, <code class="docutils literal notranslate"><span class="pre">.gz</span></code>) with optional local reflection/map data (<code class="docutils literal notranslate"><span class="pre">.mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code>, <code class="docutils literal notranslate"><span class="pre">.ccp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.mrc</span></code>, <code class="docutils literal notranslate"><span class="pre">.map</span></code>), a local directory of crystal structures, or performs bulk screening across RCSB PDB.</p>
+<section id="example-1-single-pdb-structure-analysis">
+<h3>Example 1: Single PDB Structure Analysis<a class="headerlink" href="#example-1-single-pdb-structure-analysis" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>8JZ8<span class="w"> </span>-o<span class="w"> </span>8jz8_results.csv
 </pre></div>
 </div>
 <section id="terminal-output-log">
@@ -581,46 +586,39 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>==============================================================
   Carbox – Anomalous Carboxyl Contact Analysis
   Version 0.4.5
-  Mode: Single PDB Analysis | Target: 4LGN
+  Mode: Single Structure Analysis  |  Entry: 8JZ8
 ==============================================================
 
-[*] Loading mmCIF coordinate file: 4LGN
-[+] Structure parsed successfully:
-    - Macromolecule : HIV-1 Protease
-    - Resolution    : 1.45 Å
-    - Space Group   : P 21 21 21
-    - Total Chains  : 2 (A, B)
-    - Total Atoms   : 1,642
+[+] Found 1 anomalous carboxyl contact(s) (d &lt;= 3.00 A):
 
-[*] Screening Asp and Glu carboxylate oxygens (OD1, OD2, OE1, OE2)...
-[*] KD-Tree spatial indexing initialized (Cutoff d_OO ≤ 3.20 Å)...
-
-[+] Found 1 anomalous carboxyl contact:
-----------------------------------------------------------------------
-  Pair ID           : 4LGN_A25_B25
-  Residue 1         : Chain A | ASP 25 (OD2)
-  Residue 2         : Chain B | ASP 25' (OD2)
-  Distance (d_OO)   : 2.452 Å
-  Water Burial (dw) : 4.120 Å (Fully buried in catalytic core)
-  Local Dielectric  : eps_eff = 2.65
-  pKa Perturbation  : Delta pKa = +4.85 (Calculated pKa: 8.75)
-  Verdict           : BURIED_LBHB (Low-Barrier Hydrogen Bond)
-  State Assignment  : Asymmetric single proton (ASH 25 / ASP 25')
-  Carbox Metric  : Delta(C-O) = 0.082 Å (Confirms protonated hydroxyl)
-  Quantum PES Barrier: 0.78 kcal/mol (Collapses below ZPE = 3.35 kcal/mol)
-----------------------------------------------------------------------
-
-[+] Suggested Carbox Refinement Restraint:
-    exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.452 sigma 0.02
-
-[+] Execution completed in 0.042 seconds.
+Entry      Res_A  pH_cr  Residue 1        Residue 2        Dist(A) B1/B2         Mean+-SD(B)   RSCC1/2       FisherZ(u+-s)   PROPKA pKa1/2 Protonation Verdict
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+8JZ8       0.89   6.0    A_89_GLU_OE1     A_101_ASP_OD1    2.503   6.5/6.4       8.85+-5.76    0.997/0.998   2.85+-0.47      3.60/9.76     Confirmed Protonated (COOH...COO-) - PROPKA pKa=9.76 &gt; 8.0
 </pre></div>
 </div>
 </section>
 </section>
-<section id="example-bulk-screening-mode">
-<h3>Example: Bulk Screening Mode<a class="headerlink" href="#example-bulk-screening-mode" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>--limit<span class="w"> </span><span class="m">500</span><span class="w"> </span>--resolution<span class="w"> </span><span class="m">1</span>.80<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">3</span>.20<span class="w"> </span>--output<span class="w"> </span>results_500.csv
+<section id="example-2-local-unpublished-non-pdb-files-with-mtz-sf-cif-or-ccp4-maps">
+<h3>Example 2: Local Unpublished (Non-PDB) Files with MTZ, SF-CIF, or CCP4 Maps<a class="headerlink" href="#example-2-local-unpublished-non-pdb-files-with-mtz-sf-cif-or-ccp4-maps" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Local .cif + .mtz (supports FWT/PHWT, DELFWT/PHDELWT, or raw amplitude-only FP/I)</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>--mtz<span class="w"> </span>my_enzyme.mtz<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># Automatic sibling discovery: if my_enzyme.mtz / my_enzyme.ccp4 is in the same folder</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># Local .pdb.gz with explicit real-space 2mFo-DFc and mFo-DFc maps, or -sf.cif</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.pdb.gz<span class="w"> </span>--map<span class="w"> </span>my_2fofc.ccp4<span class="w"> </span>--diffmap<span class="w"> </span>my_fofc.ccp4<span class="w"> </span>-o<span class="w"> </span>results.csv
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>my_enzyme.cif<span class="w"> </span>--sf<span class="w"> </span>my_enzyme-sf.cif<span class="w"> </span>-o<span class="w"> </span>results.csv
+
+<span class="c1"># Scan an entire local folder of unpublished structures (with sibling density auto-discovery)</span>
+$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>./my_unpublished_crystals/<span class="w"> </span>-o<span class="w"> </span>local_survey.csv
+$<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </span>./my_unpublished_crystals/<span class="w"> </span>-o<span class="w"> </span>local_survey.csv<span class="w"> </span>--report<span class="w"> </span>summary.html
+</pre></div>
+</div>
+</section>
+<section id="example-3-high-throughput-rcsb-bulk-screening-mode">
+<h3>Example 3: High-Throughput RCSB Bulk Screening Mode<a class="headerlink" href="#example-3-high-throughput-rcsb-bulk-screening-mode" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>analyze<span class="w"> </span>--all<span class="w"> </span>--resolution<span class="w"> </span><span class="m">2</span>.00<span class="w"> </span>--max-distance<span class="w"> </span><span class="m">3</span>.00<span class="w"> </span>--threads<span class="w"> </span><span class="m">8</span><span class="w"> </span>--output<span class="w"> </span>survey.csv
 </pre></div>
 </div>
 <section id="options-reference">
@@ -634,15 +632,45 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--pdb</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--pdb</span></code>, <code class="docutils literal notranslate"><span class="pre">-i</span></code>, <code class="docutils literal notranslate"><span class="pre">--input</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>4-character PDB code (e.g. <code class="docutils literal notranslate"><span class="pre">4LGN</span></code>) or path to local <code class="docutils literal notranslate"><span class="pre">.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.pdb</span></code> file.</p></td>
+<td class="text-left"><p>4-character PDB code (e.g. <code class="docutils literal notranslate"><span class="pre">8JZ8</span></code>), local <code class="docutils literal notranslate"><span class="pre">.cif</span></code>/<code class="docutils literal notranslate"><span class="pre">.mmcif</span></code>/<code class="docutils literal notranslate"><span class="pre">.pdb</span></code>/<code class="docutils literal notranslate"><span class="pre">.ent</span></code>/<code class="docutils literal notranslate"><span class="pre">.bcif</span></code>(<code class="docutils literal notranslate"><span class="pre">.gz</span></code>) file, or local directory.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--limit</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">int</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-m</span></code>, <code class="docutils literal notranslate"><span class="pre">--mtz</span></code>, <code class="docutils literal notranslate"><span class="pre">--hklin</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>Number of high-resolution structures to screen from RCSB API.</p></td>
+<td class="text-left"><p>Local MTZ reflection / map coefficients file (<code class="docutils literal notranslate"><span class="pre">FWT</span></code>/<code class="docutils literal notranslate"><span class="pre">PHWT</span></code>, <code class="docutils literal notranslate"><span class="pre">DELFWT</span></code>/<code class="docutils literal notranslate"><span class="pre">PHDELWT</span></code>, or raw <code class="docutils literal notranslate"><span class="pre">FP</span></code>/<code class="docutils literal notranslate"><span class="pre">I</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--sf</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>Local mmCIF structure factor file (<code class="docutils literal notranslate"><span class="pre">-sf.cif</span></code> / <code class="docutils literal notranslate"><span class="pre">.sf.cif.gz</span></code>, converted via Gemmi <code class="docutils literal notranslate"><span class="pre">CifToMtz</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--map</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>Local real-space <code class="docutils literal notranslate"><span class="pre">2mFo-DFc</span></code> electron density map (<code class="docutils literal notranslate"><span class="pre">.ccp4</span></code> / <code class="docutils literal notranslate"><span class="pre">.mrc</span></code> / <code class="docutils literal notranslate"><span class="pre">.map</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--diffmap</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>Local real-space <code class="docutils literal notranslate"><span class="pre">mFo-DFc</span></code> difference map (<code class="docutils literal notranslate"><span class="pre">.ccp4</span></code> / <code class="docutils literal notranslate"><span class="pre">.mrc</span></code> / <code class="docutils literal notranslate"><span class="pre">.map</span></code>) for model-error &amp; proton-peak checks.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--symmetry</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>Also screen inter-molecular crystal symmetry mate contacts.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--limit</span></code> / <code class="docutils literal notranslate"><span class="pre">--all</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">int</span></code> / <code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td class="text-left"><p>Number of high-resolution RCSB structures to screen (<code class="docutils literal notranslate"><span class="pre">--all</span></code> screens all deposited entries with SF data).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--resume</span></code> / <code class="docutils literal notranslate"><span class="pre">--overwrite</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>Crash-safe self-healing CSV resume (internal checkpoint in <code class="docutils literal notranslate"><span class="pre">~/.carbox/checkpoints</span></code>) or explicit overwrite.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--resolution</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
@@ -651,28 +679,38 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 </tr>
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--max-distance</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3.20</span></code></p></td>
-<td class="text-left"><p>Maximum inter-oxygen distance threshold <span class="math notranslate nohighlight">\(d_{O\cdots O}\)</span> (<span class="math notranslate nohighlight">\(\text{Å}\)</span>).</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3.00</span></code></p></td>
+<td class="text-left"><p>Maximum inter-oxygen distance threshold <span class="math notranslate nohighlight">\(d_{O\cdots O}\)</span> (<span class="math notranslate nohighlight">\(\text{Å}\)</span>, Prof. Garib N. Murshudov protocol).</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--water-burial</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">3.00</span></code></p></td>
-<td class="text-left"><p>Distance to nearest crystallographic water (<span class="math notranslate nohighlight">\(d_w\)</span>) for burial classification.</p></td>
+<td class="text-left"><p>Distance to nearest crystallographic water (<span class="math notranslate nohighlight">\(d_w\)</span>) for dielectric core classification.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--min-occupancy</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">1.00</span></code></p></td>
-<td class="text-left"><p>Minimum atomic occupancy to avoid disordered split conformations.</p></td>
+<td class="text-left"><p>Minimum atomic occupancy to exclude disordered split conformations.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--exclude-metals</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td class="text-left"><p>Filter out false positives within <span class="math notranslate nohighlight">\(3.10\,\text{Å}\)</span> of metal ions.</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>Exclude pairs coordinated by metal ions within <span class="math notranslate nohighlight">\(2.80\,\text{Å}\)</span>.</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--no-propka</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>Skip PROPKA 3.5+ local <span class="math notranslate nohighlight">\(\text{p}K_a\)</span> evaluation for rapid geometry-only screening.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td class="text-left"><p>Path to save output CSV or JSON report.</p></td>
+<td class="text-left"><p>Path to save the clean 32-column CSV output (<code class="docutils literal notranslate"><span class="pre">pKa_Engine</span></code> recorded once in row 1).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">--json</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td class="text-left"><p>Print single-structure results as structured JSON.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">--verbose</span></code></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">flag</span></code></p></td>
@@ -682,6 +720,32 @@ $<span class="w"> </span>carbox<span class="w"> </span>&lt;command&gt;<span clas
 </tbody>
 </table>
 </section>
+</section>
+<section id="clean-32-column-csv-output-schema-output-fields">
+<h3>Clean 32-Column CSV Output Schema (<code class="docutils literal notranslate"><span class="pre">OUTPUT_FIELDS</span></code>)<a class="headerlink" href="#clean-32-column-csv-output-schema-output-fields" title="Link to this heading"></a></h3>
+<p>All CSV exports follow Prof. Garib N. Murshudov’s non-redundant statistical layout:</p>
+<ul class="simple">
+<li><p><strong>Structure &amp; Contact Geometry:</strong> <code class="docutils literal notranslate"><span class="pre">PDB</span></code>, <code class="docutils literal notranslate"><span class="pre">Resolution</span></code>, <code class="docutils literal notranslate"><span class="pre">Crystal_pH</span></code>, <code class="docutils literal notranslate"><span class="pre">Occupancy</span></code>, <code class="docutils literal notranslate"><span class="pre">Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">Distance_A</span></code></p></li>
+<li><p><strong>B-Factor Statistics (<span class="math notranslate nohighlight">\(z = (B_0 - \bar{B}) / \sigma_B\)</span>, outlier <span class="math notranslate nohighlight">\(z &gt; 3\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">B1_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">B2_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_Mean_B</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_SD_B</span></code>, <code class="docutils literal notranslate"><span class="pre">B_Quality</span></code></p></li>
+<li><p><strong>Electron Density RSCC &amp; Fisher Z-Transformation (<span class="math notranslate nohighlight">\(z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">RSCC_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">RSCC_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">FisherZ_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">FisherZ_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_Mean_FisherZ</span></code>, <code class="docutils literal notranslate"><span class="pre">Struct_SD_FisherZ</span></code>, <code class="docutils literal notranslate"><span class="pre">Density_Status</span></code></p></li>
+<li><p><strong>Solvent &amp; Metal Context:</strong> <code class="docutils literal notranslate"><span class="pre">Closest_Water_A</span></code>, <code class="docutils literal notranslate"><span class="pre">Environment</span></code>, <code class="docutils literal notranslate"><span class="pre">Nearest_Metal</span></code>, <code class="docutils literal notranslate"><span class="pre">Nearest_Metal_Dist_A</span></code>, <code class="docutils literal notranslate"><span class="pre">Is_Metal_Coordinated</span></code></p></li>
+<li><p><strong>pKa / pH Thermodynamics (Henderson–Hasselbalch <span class="math notranslate nohighlight">\(\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}\)</span>):</strong> <code class="docutils literal notranslate"><span class="pre">pKa_Res1</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Res2</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Max</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Engine</span></code> (printed once in row 1 via <code class="docutils literal notranslate"><span class="pre">format_csv_records()</span></code>), <code class="docutils literal notranslate"><span class="pre">Protonated_Pct_pH74</span></code>, <code class="docutils literal notranslate"><span class="pre">Protonated_Pct_Crystal_pH</span></code>, <code class="docutils literal notranslate"><span class="pre">pKa_Assessment</span></code>, <code class="docutils literal notranslate"><span class="pre">Protonation_Verdict</span></code></p></li>
+</ul>
+</section>
+<section id="python-api-local-non-pdb-structure-mtz-analysis">
+<h3>Python API: Local Non-PDB Structure + MTZ Analysis<a class="headerlink" href="#python-api-local-non-pdb-structure-mtz-analysis" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">carbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">analyze_structure</span><span class="p">,</span> <span class="n">OUTPUT_FIELDS</span><span class="p">,</span> <span class="n">format_csv_records</span>
+
+<span class="c1"># Analyze any unpublished .cif/.pdb file paired with a local .mtz (or auto-discovered sibling)</span>
+<span class="n">records</span> <span class="o">=</span> <span class="n">analyze_structure</span><span class="p">(</span><span class="s2">"my_enzyme.cif"</span><span class="p">,</span> <span class="n">mtz_path</span><span class="o">=</span><span class="s2">"my_enzyme.mtz"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"results.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">fh</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">OUTPUT_FIELDS</span><span class="p">,</span> <span class="n">extrasaction</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">format_csv_records</span><span class="p">(</span><span class="n">records</span><span class="p">))</span>
+</pre></div>
+</div>
 </section>
 </section>
 <hr class="docutils" />

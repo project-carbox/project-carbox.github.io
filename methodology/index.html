@@ -123,28 +123,28 @@
                 <article class="vision-card solution-card">
                     <h3>Stage 1: High-Resolution Geometric &amp; Solvent Mining</h3>
                     <p>
-                        Screens atomic-resolution crystal structures (&le; 1.20 &Aring;) for side-chain Asp (OD1/OD2) and Glu (OE1/OE2) oxygen pairs within Euclidean distance <strong>d(O&middot;&middot;&middot;O) &le; 3.20 &Aring;</strong> (LBHB regime: <strong>2.40 &Aring; &le; d &le; 2.55 &Aring;</strong>). Evaluates solvent exclusion via centroid distance to nearest crystallographic water (<strong>d<sub>water</sub> &gt; 3.0 &Aring;</strong> = Buried low-dielectric core, &epsilon;<sub>eff</sub> &approx; 2&ndash;4).
+                        Screens high-resolution crystal structures (&le; 2.00 &Aring;, full ground-state occupancy <strong>occ = 1.00</strong>) — across both deposited RCSB PDB entries and local unpublished <code>.cif</code>/<code>.pdb</code> files — for inter-residue Asp (OD1/OD2) and Glu (OE1/OE2) oxygen pairs within Euclidean distance <strong>d(O&middot;&middot;&middot;O) &le; 3.00 &Aring;</strong> (LBHB regime: <strong>d &le; 2.55 &Aring;</strong>). Evaluates solvent exclusion via nearest crystallographic water distance (<strong>d<sub>water</sub> &gt; 3.0 &Aring;</strong> = Low Dielectric Core, &epsilon;<sub>eff</sub> &approx; 2&ndash;4).
                     </p>
                 </article>
 
                 <article class="vision-card solution-card">
-                    <h3>Stage 2: Non-Parametric Tukey IQR B-Factor &amp; Fisher Z RSCC</h3>
+                    <h3>Stage 2: Structure-Wide B-Factor SD (z &gt; 3) &amp; Fisher-Z RSCC</h3>
                     <p>
-                        Applies non-parametric Tukey Interquartile Range fences (<strong>B<sub>cutoff</sub> = Q<sub>3</sub> + 1.5 &middot; IQR</strong> and <strong>Q<sub>3</sub> + 3.0 &middot; IQR</strong>) alongside Fisher z-transformed Real-Space Correlation Coefficients (<strong>z = 0.5 &middot; ln((1+CC)/(1-CC))</strong>, requiring <strong>Z<sub>CC</sub> &ge; -3.0</strong> and <strong>RSCC &ge; 0.85</strong>) to discard disordered loops and misfitted side chains.
+                        Reports structure-wide heavy-atom <strong>Struct_Mean_B</strong> and <strong>Struct_SD_B</strong> (flagging <strong>z = (B &minus; mean) / sd &gt; 3.0</strong> and Tukey extreme outliers <strong>Q<sub>3</sub> + 3.0 &middot; IQR</strong>), alongside real-space Pearson <strong>RSCC</strong> and Fisher Z-transformation (<strong>z = 0.5 &middot; ln((1+CC')/(1&minus;CC'))</strong> with structure-wide <strong>Struct_Mean_FisherZ</strong> &amp; <strong>Struct_SD_FisherZ</strong>) from wwPDB/EDS or local <code>.mtz</code> / <code>-sf.cif</code> / <code>.ccp4</code> maps via Gemmi C++ <code>DensityCalculatorX</code> and <strong>mF<sub>o</sub> &minus; DF<sub>c</sub></strong> difference peak checks.
                     </p>
                 </article>
 
                 <article class="vision-card solution-card">
-                    <h3>Stage 3: 70-Metal Coordination &amp; Alternate Conformer Pruning</h3>
+                    <h3>Stage 3: Metal Coordination Veto &amp; Ground-State Occupancy</h3>
                     <p>
-                        Excludes carboxyl pairs bridging divalent/trivalent metal cations (Zn<sup>2+</sup>, Mg<sup>2+</sup>, Ca<sup>2+</sup>, Fe<sup>2+/3+</sup>, Mn<sup>2+</sup>, Na<sup>+</sup>, K<sup>+</sup> within 3.20 &Aring;) and enforces crystallographic occupancy consistency (|q<sub>A</sub> &minus; q<sub>B</sub>| &le; 0.20, q<sub>min</sub> &ge; 0.50).
+                        Excludes carboxyl pairs bridging divalent/trivalent metal cations (Zn<sup>2+</sup>, Mg<sup>2+</sup>, Ca<sup>2+</sup>, Fe<sup>2+/3+</sup>, Mn<sup>2+</sup>, Na<sup>+</sup>, K<sup>+</sup> within 2.80 &Aring;) and enforces full ground-state occupancy (<strong>occ = 1.00</strong>) to eliminate split alternate-conformer artifacts.
                     </p>
                 </article>
 
                 <article class="vision-card solution-card">
-                    <h3>Stage 4: Biochemical pKa Shift &amp; REFMAC5 / Servalcat Restraints</h3>
+                    <h3>Stage 4: PROPKA 3.5+ pKa / pH Thermodynamics &amp; REFMAC5 / Servalcat</h3>
                     <p>
-                        Validates thermodynamic protonation shifts via empirical <strong>PROPKA 3</strong> calculations (&Delta;pKa &ge; +2.0, local pKa &ge; 6.0&ndash;8.2) and generates asymmetric <strong>C&ndash;O (1.21 &Aring;) / C&ndash;OH (1.31 &Aring;)</strong> bond-length restraint dictionaries for <strong>REFMAC5</strong> and <strong>Servalcat</strong> refinement.
+                        Evaluates local <strong>PROPKA 3.5+</strong> pKa shifts against both physiological <strong>pH 7.4</strong> and crystallization <strong>Crystal_pH</strong> via the Henderson&ndash;Hasselbalch equation (<strong>Protonated_Pct = 100 / (1 + 10<sup>pH &minus; pKa</sup>)</strong>), distinguishing physiological protonation from acidic-crystal effects, and generates asymmetric <strong>C&ndash;O / C&ndash;OH</strong> restraint dictionaries for <strong>REFMAC5</strong> and <strong>Servalcat</strong>.
                     </p>
                 </article>
             </div>
@@ -152,7 +152,7 @@
             <div style="text-align: center; margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
                 <a href="../#methodology" class="btn btn-colab"><i class="fa-solid fa-layer-group"></i> Explore Interactive 4-Stage Stepper</a>
                 <a href="../docs/" class="btn btn-docs-nav"><i class="fa-solid fa-terminal"></i> View CLI &amp; Mathematical Reference</a>
-                <a href="https://project-carbox.readthedocs.io/en/latest/SCIENTIFIC_METHODOLOGY.html" target="_blank" rel="noopener" class="btn btn-github"><i class="fa-solid fa-book-open"></i> Full Chapter on Read the Docs</a>
+                <a href="https://project-carbox.readthedocs.io/en/latest/CARBOX_MASTER_MANUAL.html" target="_blank" rel="noopener" class="btn btn-github"><i class="fa-solid fa-book-open"></i> Full Manual on Read the Docs</a>
             </div>
         </div>
     </main>
