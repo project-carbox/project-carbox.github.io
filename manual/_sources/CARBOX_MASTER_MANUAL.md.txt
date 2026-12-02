@@ -30,8 +30,9 @@
    - 3.2 Atomic Displacement Parameters (B-factors): Physical Meaning & Artifacts
    - 3.3 Positional Uncertainty & Coordinate Error Estimation
    - 3.4 Tukey Non-Parametric IQR Whisker Filtering
-   - 3.5 Normalization & Fisher Z-Transformation of B-Factor Distributions
-   - 3.6 Decontaminating the 929-Anomaly Dataset: Eliminating False-Positive Surface Clashes
+   - 3.5 B-Factor Standardization ($z > 3$) & Fisher Z-Transformation of RSCC
+   - 3.6 Universal Local File Support & Clean 32-Column CSV Schema (Non-PDB Workflow)
+   - 3.7 Decontaminating the Initial Benchmark Dataset: Eliminating False-Positive Surface Clashes
 4. [Experimental Electron Density & Cryo-EM Coulomb Potential Interpretation](#4-experimental-electron-density--cryo-em-coulomb-potential-interpretation)
    - 4.1 The Phase Problem & Fourier Summation
    - 4.2 Synthesis and Interpretation of $2F_o - F_c$ Maps
@@ -290,8 +291,8 @@ Crystallographic structures exhibit non-Gaussian $B$-factor distributions; surfa
 * If $B_{\text{contact}} < Q_1 - 1.5 \cdot IQR$: **Suspicious Low-B Contact** (often indicating an unmodeled heavy metal ion placed as a light carbon/oxygen atom, resulting in artificial suppression of $B$ during refinement).
 
 ### 3.5 B-Factor Standardization ($z > 3$) & Fisher Z-Transformation of RSCC
-To compare atomic displacement parameters across structures solved at different resolutions ($0.8\,\text{Å}$ vs. $2.0\,\text{Å}$), Carbox reports the structure-wide heavy-atom arithmetic mean (`Struct_Mean_B`, $\bar{B}$) and sample standard deviation (`Struct_SD_B`, $\sigma_B$) alongside each contact oxygen's isotropic B-factor (`B1_iso`, `B2_iso`):
-$$\bar{B} = \frac{1}{N}\sum_{i=1}^{N} B_i, \qquad \sigma_B = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N} (B_i - \bar{B})^2}, \qquad z = \frac{B_0 - \bar{B}}{\sigma_B}$$
+To compare atomic displacement parameters across structures solved at different resolutions ($0.8\,\text{Å}$ vs. $2.0\,\text{Å}$), Carbox computes the **Tukey-IQR-cleaned polymer baseline** mean (`Struct_Mean_B`, $\bar{B}$) and sample standard deviation (`Struct_SD_B`, $\sigma_B$) across polymer heavy atoms within $[Q_1 - 1.5\cdot\text{IQR},\; Q_3 + 1.5\cdot\text{IQR}]$, excluding disordered buffer/ligand HETATMs and extreme loop outliers ($B > 150\text{–}700\,\text{Å}^2$) that would otherwise inflate classical $\sigma_B$ and mask genuine thermal errors:
+$$\bar{B} = \frac{1}{N_{\text{clean}}}\sum_{i \in \text{clean}} B_i, \qquad \sigma_B = \sqrt{\frac{1}{N_{\text{clean}}-1}\sum_{i \in \text{clean}} (B_i - \bar{B})^2}, \qquad z = \frac{B_0 - \bar{B}}{\sigma_B}$$
 
 Following Prof. Garib N. Murshudov's validation rule, any carboxyl oxygen with $z > 3.0$ (or exceeding the Tukey extreme fence $Q_3 + 3.0 \cdot \text{IQR}$) is flagged as a thermal outlier: elevated $B$-factors indicate that the atom is disordered, radiation-damaged (decarboxylated), or mismodelled, making the apparent $\text{O}\cdots\text{O}$ distance unreliable.
 
@@ -308,7 +309,7 @@ Carbox is engineered to run identically on both deposited RCSB PDB entries and n
 * **Reflection & Map Formats:** `.mtz` (pre-computed `FWT/PHWT` & `DELFWT/PHDELWT`, or raw amplitude-only `FP`/`F` and intensity `I`/`IMEAN` files via automatic Gemmi C++ `DensityCalculatorX` model-phased `2Fo-Fc`/`Fo-Fc` synthesis), `-sf.cif` (converted via `gemmi.CifToMtz`), and `.ccp4`/`.mrc`/`.map` real-space grids. Matching sibling density files in the same directory are discovered automatically.
 * **Thermodynamic Protonation Percentage (`Protonated_Pct`):** Computed via the Henderson–Hasselbalch equation from official PROPKA 3.5+ local $\text{p}K_a$ against both physiological $\text{pH} = 7.4$ and experimental `Crystal_pH`:
   $$\text{Protonated\_Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_{a,\max}}}\ (\%) $$
-  When $\text{p}K_a - \text{pH}$ is small or negative, protonation probability approaches zero; conversely, acidic crystallization buffers (e.g., $\text{pH} = 4.2\text{–}6.0$) can protonate carboxylates that would remain deprotonated at physiological $\text{pH} = 7.4$.
+  Because equilibrium thermodynamics at $T > 0\,\text{K}$ strictly satisfies $0 < f_{\text{COOH}} < 1$ (Boltzmann distribution) and empirical $\text{p}K_a$ estimation carries $\sim \pm 0.8\text{–}1.0$ unit uncertainty, Carbox never prints absolute `100.0` or `0.0`: asymptotic protonation values are reported as **`>99.9`** ($\ge 99.95\%$) and **`<0.1`** ($\le 0.05\%$) following biophysical publication standards (*Biochemistry*, *J. Chem. Theory Comput.*, *Acta Cryst. D*). When $\text{p}K_a - \text{pH}$ is small or negative, protonation probability approaches zero; conversely, acidic crystallization buffers (e.g., $\text{pH} = 4.2\text{–}6.0$) can protonate carboxylates that would remain deprotonated at physiological $\text{pH} = 7.4$.
 * **Streamlined 32-Column Output (`OUTPUT_FIELDS`):** Reports `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`, `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`, `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`, `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`, `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (printed once in row 1 via `format_csv_records()`), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, and `Protonation_Verdict`. Redundant derived columns (`PairType`, `Category`, `Delta_B`, `B_Ratio`, `Max_Bz`, `RSCC_Min`, `RSRZ_Max`, `Is_Buried`, `Is_Ultra_Short`) are omitted.
 
 ### 3.7 Decontaminating the Initial Benchmark Dataset: Eliminating False-Positive Surface Clashes

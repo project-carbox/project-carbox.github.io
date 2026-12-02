@@ -103,10 +103,10 @@ $ carbox analyze --all --resolution 2.00 --max-distance 3.00 --threads 8 --outpu
 All CSV exports follow Prof. Garib N. Murshudov's non-redundant statistical layout:
 
 - **Structure & Contact Geometry:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
-- **B-Factor Statistics ($z = (B_0 - \bar{B}) / \sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **B-Factor Statistics ($z = (B_0 - \bar{B}) / \sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B` (Tukey-IQR-cleaned polymer heavy-atom baseline, $Q_1 - 1.5\cdot\text{IQR} \le B \le Q_3 + 1.5\cdot\text{IQR}$, preventing disordered loop/solvent tails from inflating $\sigma_B$ or masking outliers), `B_Quality`
 - **Electron Density RSCC & Fisher Z-Transformation ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
 - **Solvent & Metal Context:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
-- **pKa / pH Thermodynamics (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (printed once in row 1 via `format_csv_records()`), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
+- **pKa / pH Thermodynamics (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (printed once in row 1 via `format_csv_records()`), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH` (thermodynamic equilibrium bounds: reported as `>99.9` when $\ge 99.95\%$ and `<0.1` when $\le 0.05\%$, never unphysical `100.0` or `0.0`), `pKa_Assessment`, `Protonation_Verdict`
 
 ### Python API: Local Non-PDB Structure + MTZ Analysis
 ```python

@@ -93,10 +93,10 @@ $ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.h
 
 ### Təmiz 32 Sütunlu CSV Sxemi (`OUTPUT_FIELDS`)
 - **Struktur və Həndəsə:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
-- **B-Faktor Statistikası ($z = (B_0 - \bar{B})/\sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **B-Faktor Statistikası ($z = (B_0 - \bar{B})/\sigma_B$, outlier $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B` (Tukey IQR ilə təmizlənmiş polimer ağır-atom bazası, $Q_1 - 1.5\cdot\text{IQR} \le B \le Q_3 + 1.5\cdot\text{IQR}$ — nizamsız səth ilmələrinin $\sigma_B$-ni şişirtməsinin qarşısını alır), `B_Quality`
 - **Elektron Sıxlığı RSCC və Fisher Z-Çevrilməsi ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
 - **Həlledici və Metal:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
-- **pKa / pH Termodinamikası (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (cədvəldə yalnız 1 dəfə qeyd olunur), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
+- **pKa / pH Termodinamikası (Henderson–Hasselbalch $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (cədvəldə yalnız 1 dəfə qeyd olunur), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH` (termodinamik tarazlıq standartı: $\ge 99.95\%$ üçün `>99.9`, $\le 0.05\%$ üçün `<0.1` yazılır, heç vaxt qeyri-fiziki `100.0` və ya `0.0` göstərilmir), `pKa_Assessment`, `Protonation_Verdict`
 
 ---
 

@@ -76,10 +76,10 @@ $ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.h
 
 ### סכמת CSV נקייה בת 32 עמודות (`OUTPUT_FIELDS`)
 - **מבנה וגיאומטריה:** `PDB`, `Resolution`, `Crystal_pH`, `Occupancy`, `Res1`, `Res2`, `Distance_A`
-- **סטטיסטיקת B-Factor ($z = (B_0 - \bar{B})/\sigma_B$, חריג $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B`, `B_Quality`
+- **סטטיסטיקת B-Factor ($z = (B_0 - \bar{B})/\sigma_B$, חריג $z > 3$):** `B1_iso`, `B2_iso`, `Struct_Mean_B`, `Struct_SD_B` (בסיס אטומים כבדים של הפולימר מנוקה באמצעות Tukey IQR, $Q_1 - 1.5\cdot\text{IQR} \le B \le Q_3 + 1.5\cdot\text{IQR}$, למניעת ניפוח $\sigma_B$ עקב לולאות לא-מסודרות), `B_Quality`
 - **RSCC והתמרת Fisher-Z ($z = \frac{1}{2}\ln\frac{1+\text{CC}'}{1-\text{CC}'}$):** `RSCC_Res1`, `RSCC_Res2`, `FisherZ_Res1`, `FisherZ_Res2`, `Struct_Mean_FisherZ`, `Struct_SD_FisherZ`, `Density_Status`
 - **ממס ומתכות:** `Closest_Water_A`, `Environment`, `Nearest_Metal`, `Nearest_Metal_Dist_A`, `Is_Metal_Coordinated`
-- **תרמודינמיקת pKa / pH (הנדרסון-הסלבאך $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (מצוין פעם אחת בלבד בטבלה), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH`, `pKa_Assessment`, `Protonation_Verdict`
+- **תרמודינמיקת pKa / pH (הנדרסון-הסלבאך $\text{Pct} = \frac{100}{1 + 10^{\text{pH} - \text{p}K_a}}$):** `pKa_Res1`, `pKa_Res2`, `pKa_Max`, `pKa_Engine` (מצוין פעם אחת בלבד בטבלה), `Protonated_Pct_pH74`, `Protonated_Pct_Crystal_pH` (גבולות שיווי-משקל תרמודינמי: מדווח כ-`>99.9` עבור $\ge 99.95\%$ וכ-`<0.1` עבור $\le 0.05\%$, לעולם לא `100.0` או `0.0`), `pKa_Assessment`, `Protonation_Verdict`
 
 ---
 

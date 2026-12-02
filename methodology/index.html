@@ -128,9 +128,9 @@
                 </article>
 
                 <article class="vision-card solution-card">
-                    <h3>Stage 2: Structure-Wide B-Factor SD (z &gt; 3) &amp; Fisher-Z RSCC</h3>
+                    <h3>Stage 2: Tukey-Cleaned B-Factor SD (z &gt; 3) &amp; Fisher-Z RSCC</h3>
                     <p>
-                        Reports structure-wide heavy-atom <strong>Struct_Mean_B</strong> and <strong>Struct_SD_B</strong> (flagging <strong>z = (B &minus; mean) / sd &gt; 3.0</strong> and Tukey extreme outliers <strong>Q<sub>3</sub> + 3.0 &middot; IQR</strong>), alongside real-space Pearson <strong>RSCC</strong> and Fisher Z-transformation (<strong>z = 0.5 &middot; ln((1+CC')/(1&minus;CC'))</strong> with structure-wide <strong>Struct_Mean_FisherZ</strong> &amp; <strong>Struct_SD_FisherZ</strong>) from wwPDB/EDS or local <code>.mtz</code> / <code>-sf.cif</code> / <code>.ccp4</code> maps via Gemmi C++ <code>DensityCalculatorX</code> and <strong>mF<sub>o</sub> &minus; DF<sub>c</sub></strong> difference peak checks.
+                        Reports Tukey-IQR-cleaned polymer heavy-atom <strong>Struct_Mean_B</strong> and <strong>Struct_SD_B</strong> (computed over <strong>Q<sub>1</sub> &minus; 1.5&middot;IQR &le; B &le; Q<sub>3</sub> + 1.5&middot;IQR</strong> so disordered loops and solvent tails cannot inflate &sigma;<sub>B</sub> or mask outliers, flagging <strong>z = (B &minus; mean) / sd &gt; 3.0</strong>), alongside real-space Pearson <strong>RSCC</strong> and Fisher Z-transformation (<strong>z = 0.5 &middot; ln((1+CC')/(1&minus;CC'))</strong> with structure-wide <strong>Struct_Mean_FisherZ</strong> &amp; <strong>Struct_SD_FisherZ</strong>) from wwPDB/EDS or local <code>.mtz</code> / <code>-sf.cif</code> / <code>.ccp4</code> maps via Gemmi C++ <code>DensityCalculatorX</code> and <strong>mF<sub>o</sub> &minus; DF<sub>c</sub></strong> difference peak checks.
                     </p>
                 </article>
 
@@ -144,7 +144,7 @@
                 <article class="vision-card solution-card">
                     <h3>Stage 4: PROPKA 3.5+ pKa / pH Thermodynamics &amp; REFMAC5 / Servalcat</h3>
                     <p>
-                        Evaluates local <strong>PROPKA 3.5+</strong> pKa shifts against both physiological <strong>pH 7.4</strong> and crystallization <strong>Crystal_pH</strong> via the Henderson&ndash;Hasselbalch equation (<strong>Protonated_Pct = 100 / (1 + 10<sup>pH &minus; pKa</sup>)</strong>), distinguishing physiological protonation from acidic-crystal effects, and generates asymmetric <strong>C&ndash;O / C&ndash;OH</strong> restraint dictionaries for <strong>REFMAC5</strong> and <strong>Servalcat</strong>.
+                        Evaluates local <strong>PROPKA 3.5+</strong> pKa shifts against both physiological <strong>pH 7.4</strong> and crystallization <strong>Crystal_pH</strong> via the Henderson&ndash;Hasselbalch equation (<strong>Protonated_Pct = 100 / (1 + 10<sup>pH &minus; pKa</sup>)</strong>, reported as <code>&gt;99.9</code> or <code>&lt;0.1</code> at thermodynamic tails rather than unphysical <code>100.0</code>/<code>0.0</code>), distinguishing physiological protonation from acidic-crystal effects, and generates asymmetric <strong>C&ndash;O / C&ndash;OH</strong> restraint dictionaries for <strong>REFMAC5</strong> and <strong>Servalcat</strong>.
                     </p>
                 </article>
             </div>
