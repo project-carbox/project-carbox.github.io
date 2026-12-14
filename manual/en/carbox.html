@@ -752,20 +752,20 @@ $<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </s
 <section id="command-carbox-validate">
 <h2>3. Command: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code><a class="headerlink" href="#command-carbox-validate" title="Link to this heading"></a></h2>
 <p>Audits a specific atom or residue for geometric anomalies, clashes, B-factor outliers, and generates Carbox Refinement external distance restraints.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>validate<span class="w"> </span>-p<span class="w"> </span>4LGN.cif<span class="w"> </span>--atom<span class="w"> </span><span class="s2">"A:25:OD2"</span><span class="w"> </span>--clash-cutoff<span class="w"> </span><span class="m">2</span>.40<span class="w"> </span>--out-restraints<span class="w"> </span>restraints.txt
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>validate<span class="w"> </span>-p<span class="w"> </span>4LGN<span class="w"> </span>--atom<span class="w"> </span><span class="s2">"A:75:OD2"</span><span class="w"> </span>--clash-cutoff<span class="w"> </span><span class="m">2</span>.40<span class="w"> </span>--out-restraints<span class="w"> </span>restraints.txt
 </pre></div>
 </div>
 <section id="id1">
 <h3>Terminal Output Log:<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[CARBOX:AUDIT] Analyzing atom A:ASP 25:OD2 (Serial: 198)...
-  - Coordination Check   : OK (Normal valence)
-  - Steric Clash Scan    : OK (No non-bonded clashes &lt; 2.40 Å)
-  - Thermal B-Factor     : 11.20 Å² (Z-score Z_B = -0.42 sigma, Normal)
-  - Inter-Carboxyl Contact: CRITICAL (Short contact to B:ASP 25:OD2, d = 2.452 Å)
-  - Recommendation       : Re-parameterize as neutral ASH and impose LBHB restraint.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ CRITICAL] Atom A:ASP75:OD2 (ASP 75): ULTRA_SHORT_LBHB_CONTACT (2.42Å)
+  Classification: LBHB / Protonated
+  Nearest Neighbor: A:ASP139:OD2 (2.42 Å)
+  Recommendation: Anomalous ultra-short inter-carboxyl distance (2.42 Å) with A:ASP139:OD2.
+                  Classic Low-Barrier Hydrogen Bond (LBHB) or shared proton state.
+                  Model explicit ASH/GLH protonation state or center shared proton between oxygens.
+  Suggested Restraint: exte dist first chain A resi 75 ins . atom OD2 second chain A resi 139 ins . atom OD2 value 2.42 sigma 0.05 alph 2.0
 
-[CARBOX:RESTRAINTS] Written 1 restraint record to 'restraints.txt':
-exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.450 sigma 0.02
+[+] Wrote external restraints file: 'restraints.txt'
 </pre></div>
 </div>
 </section>
@@ -787,8 +787,8 @@ exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2
 
 <span class="c1"># 1. Forward simulation (Asp25 -&gt; Glu102)</span>
 <span class="n">res_fwd</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">donor_label</span><span class="o">=</span><span class="s2">"Asp25:OD2"</span><span class="p">,</span>
     <span class="n">acceptor_label</span><span class="o">=</span><span class="s2">"Glu102:OE2"</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span>
@@ -800,8 +800,8 @@ exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2
 <span class="c1"># 2. Reverse simulation ("Əks Ağız": Glu102 -&gt; Asp25)</span>
 <span class="c1"># Dynamically inverts the mouths, recalculating the reverse activation barrier</span>
 <span class="n">res_rev</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">donor_label</span><span class="o">=</span><span class="s2">"Asp25:OD2"</span><span class="p">,</span>
     <span class="n">acceptor_label</span><span class="o">=</span><span class="s2">"Glu102:OE2"</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"reverse"</span><span class="p">,</span>
@@ -812,8 +812,8 @@ exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2
 
 <span class="c1"># 3. Bidirectional round-trip simulation</span>
 <span class="n">res_bidi</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"bidirectional"</span><span class="p">,</span>
     <span class="n">num_steps</span><span class="o">=</span><span class="mi">40</span>
 <span class="p">)</span>

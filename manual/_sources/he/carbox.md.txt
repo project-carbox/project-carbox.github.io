@@ -88,7 +88,7 @@ $ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.h
 ביקורת אטום יחיד במבנה לזיהוי התנגשויות סטריות, חריגות פקטור B והפקת אילוצי מרחק:
 
 ```bash
-$ carbox validate -p 4LGN.cif --atom "A:25:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
+$ carbox validate -p 4LGN --atom "A:75:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
 ```
 
 ---
@@ -109,8 +109,8 @@ coord_acceptor = (10.12, 14.50, 24.75)  # Glu102 OE2 (d = 2.45 Å)
 
 # 1. סימולציה קדימה (Asp25 -> Glu102)
 res_fwd = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="forward",
@@ -122,8 +122,8 @@ print("משטר קשר מימן     :", res_fwd.hbond_regime)
 # 2. סימולציה בכיוון הפוך ("פיות הפוכות": Glu102 -> Asp25)
 # החלפת פיות החמצן וחישוב מחסום האנרגיה ההפוך
 res_rev = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="reverse",
@@ -134,8 +134,8 @@ print("הסתברות מנהור       :", res_rev.tunneling_probability)
 
 # 3. סימולציה דו-כיוונית של תנועת הלוך-חזור
 res_bidi = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     direction="bidirectional",
     num_steps=40
 )

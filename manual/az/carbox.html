@@ -715,7 +715,7 @@ $<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </s
 <section id="mr-carbox-validate">
 <h2>3. Əmr: <code class="docutils literal notranslate"><span class="pre">carbox</span> <span class="pre">validate</span></code><a class="headerlink" href="#mr-carbox-validate" title="Link to this heading"></a></h2>
 <p>Struktur daxilindəki konkret atomu yoxlayır, sterik toqquşmaları, B-faktor kənarlaşmalarını analiz edir və Carbox Refinement məhdudiyyətlərini çıxarır:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>validate<span class="w"> </span>-p<span class="w"> </span>4LGN.cif<span class="w"> </span>--atom<span class="w"> </span><span class="s2">"A:25:OD2"</span><span class="w"> </span>--clash-cutoff<span class="w"> </span><span class="m">2</span>.40<span class="w"> </span>--out-restraints<span class="w"> </span>restraints.txt
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>carbox<span class="w"> </span>validate<span class="w"> </span>-p<span class="w"> </span>4LGN<span class="w"> </span>--atom<span class="w"> </span><span class="s2">"A:75:OD2"</span><span class="w"> </span>--clash-cutoff<span class="w"> </span><span class="m">2</span>.40<span class="w"> </span>--out-restraints<span class="w"> </span>restraints.txt
 </pre></div>
 </div>
 </section>
@@ -734,8 +734,8 @@ $<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </s
 
 <span class="c1"># 1. Düzünə simulyasiya (Asp25 -&gt; Glu102)</span>
 <span class="n">res_fwd</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">donor_label</span><span class="o">=</span><span class="s2">"Asp25:OD2"</span><span class="p">,</span>
     <span class="n">acceptor_label</span><span class="o">=</span><span class="s2">"Glu102:OE2"</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span>
@@ -747,8 +747,8 @@ $<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </s
 <span class="c1"># 2. Əks simulyasiya ("Əks Ağız": Glu102 -&gt; Asp25)</span>
 <span class="c1"># Ağızları dinamik dəyişir və əks maneəni yenidən hesablayır</span>
 <span class="n">res_rev</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">donor_label</span><span class="o">=</span><span class="s2">"Asp25:OD2"</span><span class="p">,</span>
     <span class="n">acceptor_label</span><span class="o">=</span><span class="s2">"Glu102:OE2"</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"reverse"</span><span class="p">,</span>
@@ -759,8 +759,8 @@ $<span class="w"> </span>carbox<span class="w"> </span>batch<span class="w"> </s
 
 <span class="c1"># 3. İkiistiqamətli tam dövrə simulyasiyası</span>
 <span class="n">res_bidi</span> <span class="o">=</span> <span class="n">simulate_proton_transfer</span><span class="p">(</span>
-    <span class="n">coord1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
-    <span class="n">coord2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
+    <span class="n">coord_o1</span><span class="o">=</span><span class="n">coord_donor</span><span class="p">,</span>
+    <span class="n">coord_o2</span><span class="o">=</span><span class="n">coord_acceptor</span><span class="p">,</span>
     <span class="n">direction</span><span class="o">=</span><span class="s2">"bidirectional"</span><span class="p">,</span>
     <span class="n">num_steps</span><span class="o">=</span><span class="mi">40</span>
 <span class="p">)</span>

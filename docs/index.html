@@ -142,8 +142,11 @@ carbox analyze ./my_unpublished_crystals/ -o local_survey.csv
 # High-throughput RCSB screening (d &le; 3.00 &Aring;, res &le; 2.00 &Aring;, crash-safe --resume)
 carbox analyze --all --resolution 2.0 --max-distance 3.0 --threads 8 --resume -o survey.csv
 
-# Asymmetric C-O / C-OH REFMAC5 &amp; Servalcat restraint generation
-carbox validate -p 4LGN --atom "A:25:OD2" --out-restraints 4lgn_restraints.txt</code></pre>
+# Experimental 2mFo-DFc / mFo-DFc density line profile (auto-fetches PDBe/EDS or local --mtz/--map)
+carbox density 8JZ8
+
+# Asymmetric C-O / C-OH REFMAC5 &amp; Servalcat restraint generation (4LGN Asp75-Asp139 LBHB)
+carbox validate -p 4LGN --atom "A:75:OD2" --out-restraints 4lgn_restraints.txt</code></pre>
                 </article>
 
                 <article class="vision-card solution-card">

@@ -105,7 +105,7 @@ $ carbox batch ./my_unpublished_crystals/ -o local_survey.csv --report summary.h
 Struktur daxilindəki konkret atomu yoxlayır, sterik toqquşmaları, B-faktor kənarlaşmalarını analiz edir və Carbox Refinement məhdudiyyətlərini çıxarır:
 
 ```bash
-$ carbox validate -p 4LGN.cif --atom "A:25:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
+$ carbox validate -p 4LGN --atom "A:75:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
 ```
 
 ---
@@ -126,8 +126,8 @@ coord_acceptor = (10.12, 14.50, 24.75)  # Glu102 OE2 (d = 2.45 Å)
 
 # 1. Düzünə simulyasiya (Asp25 -> Glu102)
 res_fwd = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="forward",
@@ -139,8 +139,8 @@ print("Rejim        :", res_fwd.hbond_regime)
 # 2. Əks simulyasiya ("Əks Ağız": Glu102 -> Asp25)
 # Ağızları dinamik dəyişir və əks maneəni yenidən hesablayır
 res_rev = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="reverse",
@@ -151,8 +151,8 @@ print("Tunelləmə    :", res_rev.tunneling_probability)
 
 # 3. İkiistiqamətli tam dövrə simulyasiyası
 res_bidi = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     direction="bidirectional",
     num_steps=40
 )

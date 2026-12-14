@@ -129,20 +129,20 @@ with open("results.csv", "w", newline="", encoding="utf-8") as fh:
 Audits a specific atom or residue for geometric anomalies, clashes, B-factor outliers, and generates Carbox Refinement external distance restraints.
 
 ```bash
-$ carbox validate -p 4LGN.cif --atom "A:25:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
+$ carbox validate -p 4LGN --atom "A:75:OD2" --clash-cutoff 2.40 --out-restraints restraints.txt
 ```
 
 #### Terminal Output Log:
 ```text
-[CARBOX:AUDIT] Analyzing atom A:ASP 25:OD2 (Serial: 198)...
-  - Coordination Check   : OK (Normal valence)
-  - Steric Clash Scan    : OK (No non-bonded clashes < 2.40 Å)
-  - Thermal B-Factor     : 11.20 Å² (Z-score Z_B = -0.42 sigma, Normal)
-  - Inter-Carboxyl Contact: CRITICAL (Short contact to B:ASP 25:OD2, d = 2.452 Å)
-  - Recommendation       : Re-parameterize as neutral ASH and impose LBHB restraint.
+[ CRITICAL] Atom A:ASP75:OD2 (ASP 75): ULTRA_SHORT_LBHB_CONTACT (2.42Å)
+  Classification: LBHB / Protonated
+  Nearest Neighbor: A:ASP139:OD2 (2.42 Å)
+  Recommendation: Anomalous ultra-short inter-carboxyl distance (2.42 Å) with A:ASP139:OD2.
+                  Classic Low-Barrier Hydrogen Bond (LBHB) or shared proton state.
+                  Model explicit ASH/GLH protonation state or center shared proton between oxygens.
+  Suggested Restraint: exte dist first chain A resi 75 ins . atom OD2 second chain A resi 139 ins . atom OD2 value 2.42 sigma 0.05 alph 2.0
 
-[CARBOX:RESTRAINTS] Written 1 restraint record to 'restraints.txt':
-exte dist first resi 25 chain A atom OD2 second resi 25 chain B atom OD2 value 2.450 sigma 0.02
+[+] Wrote external restraints file: 'restraints.txt'
 ```
 
 ---
@@ -165,8 +165,8 @@ coord_acceptor = (10.12, 14.50, 24.75)  # Glu102 OE2 (d = 2.45 Å)
 
 # 1. Forward simulation (Asp25 -> Glu102)
 res_fwd = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="forward",
@@ -178,8 +178,8 @@ print("Regime          :", res_fwd.hbond_regime)
 # 2. Reverse simulation ("Əks Ağız": Glu102 -> Asp25)
 # Dynamically inverts the mouths, recalculating the reverse activation barrier
 res_rev = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     donor_label="Asp25:OD2",
     acceptor_label="Glu102:OE2",
     direction="reverse",
@@ -190,8 +190,8 @@ print("Reverse Tunneling:", res_rev.tunneling_probability)
 
 # 3. Bidirectional round-trip simulation
 res_bidi = simulate_proton_transfer(
-    coord1=coord_donor,
-    coord2=coord_acceptor,
+    coord_o1=coord_donor,
+    coord_o2=coord_acceptor,
     direction="bidirectional",
     num_steps=40
 )
